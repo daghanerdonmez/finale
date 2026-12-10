@@ -8,7 +8,7 @@ import benchmark as b
 
 
 def repair():
-    data = b.cases()
+    data = b.cases(all_instances=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     checked = changed = corrected_reads = 0
     with (b.HERE / "openjij/.lock").open("a") as lock:

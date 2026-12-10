@@ -1,0 +1,2960 @@
+{
+  "passed": true,
+  "solver_instance_count": 51,
+  "models": [
+    "CO",
+    "COL",
+    "CH",
+    "CHL",
+    "Chitty",
+    "Lucas"
+  ],
+  "coefficient_comparisons": 306,
+  "optimal_tree_witnesses": 306,
+  "exhaustive_state_count": 374016,
+  "tiny_checks": [
+    {
+      "model": "CO",
+      "edges": 2,
+      "terminals": 2,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "COL",
+      "edges": 2,
+      "terminals": 2,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CH",
+      "edges": 2,
+      "terminals": 2,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CHL",
+      "edges": 2,
+      "terminals": 2,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "Chitty",
+      "edges": 2,
+      "terminals": 2,
+      "states": 1024,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "Lucas",
+      "edges": 2,
+      "terminals": 2,
+      "states": 8192,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CO",
+      "edges": 3,
+      "terminals": 2,
+      "states": 32,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "COL",
+      "edges": 3,
+      "terminals": 2,
+      "states": 32,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CH",
+      "edges": 3,
+      "terminals": 2,
+      "states": 32,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CHL",
+      "edges": 3,
+      "terminals": 2,
+      "states": 32,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "Chitty",
+      "edges": 3,
+      "terminals": 2,
+      "states": 32768,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "Lucas",
+      "edges": 3,
+      "terminals": 2,
+      "states": 65536,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CO",
+      "edges": 2,
+      "terminals": 3,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "COL",
+      "edges": 2,
+      "terminals": 3,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CH",
+      "edges": 2,
+      "terminals": 3,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "CHL",
+      "edges": 2,
+      "terminals": 3,
+      "states": 16,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "Chitty",
+      "edges": 2,
+      "terminals": 3,
+      "states": 262144,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    },
+    {
+      "model": "Lucas",
+      "edges": 2,
+      "terminals": 3,
+      "states": 4096,
+      "optimum": 5,
+      "minimum_energy_matches": true,
+      "all_penalties_nonnegative": true,
+      "zero_penalty_implies_native_feasibility": true
+    }
+  ],
+  "results": [
+    {
+      "instance": "study_grid_narrow_n12_0",
+      "model": "CO",
+      "variables": 84,
+      "couplings": 590,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_0",
+      "model": "COL",
+      "variables": 84,
+      "couplings": 590,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_0",
+      "model": "CH",
+      "variables": 45,
+      "couplings": 113,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_0",
+      "model": "CHL",
+      "variables": 45,
+      "couplings": 113,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_0",
+      "model": "Chitty",
+      "variables": 208,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_0",
+      "model": "Lucas",
+      "variables": 300,
+      "couplings": 2174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_1",
+      "model": "CO",
+      "variables": 84,
+      "couplings": 584,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_1",
+      "model": "COL",
+      "variables": 84,
+      "couplings": 584,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_1",
+      "model": "CH",
+      "variables": 45,
+      "couplings": 107,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_1",
+      "model": "CHL",
+      "variables": 45,
+      "couplings": 107,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_1",
+      "model": "Chitty",
+      "variables": 208,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_1",
+      "model": "Lucas",
+      "variables": 300,
+      "couplings": 2174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_2",
+      "model": "CO",
+      "variables": 85,
+      "couplings": 600,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_2",
+      "model": "COL",
+      "variables": 85,
+      "couplings": 600,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_2",
+      "model": "CH",
+      "variables": 48,
+      "couplings": 129,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_2",
+      "model": "CHL",
+      "variables": 48,
+      "couplings": 129,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_2",
+      "model": "Chitty",
+      "variables": 208,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_2",
+      "model": "Lucas",
+      "variables": 300,
+      "couplings": 2174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_3",
+      "model": "CO",
+      "variables": 84,
+      "couplings": 589,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_3",
+      "model": "COL",
+      "variables": 84,
+      "couplings": 589,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_3",
+      "model": "CH",
+      "variables": 45,
+      "couplings": 112,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_3",
+      "model": "CHL",
+      "variables": 45,
+      "couplings": 112,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_3",
+      "model": "Chitty",
+      "variables": 208,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_3",
+      "model": "Lucas",
+      "variables": 300,
+      "couplings": 2174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_4",
+      "model": "CO",
+      "variables": 84,
+      "couplings": 588,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_4",
+      "model": "COL",
+      "variables": 84,
+      "couplings": 588,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_4",
+      "model": "CH",
+      "variables": 45,
+      "couplings": 111,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_4",
+      "model": "CHL",
+      "variables": 45,
+      "couplings": 111,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_4",
+      "model": "Chitty",
+      "variables": 208,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n12_4",
+      "model": "Lucas",
+      "variables": 300,
+      "couplings": 2174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_0",
+      "model": "CO",
+      "variables": 224,
+      "couplings": 3095,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_0",
+      "model": "COL",
+      "variables": 224,
+      "couplings": 3095,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_0",
+      "model": "CH",
+      "variables": 85,
+      "couplings": 230,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_0",
+      "model": "CHL",
+      "variables": 85,
+      "couplings": 230,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_0",
+      "model": "Chitty",
+      "variables": 588,
+      "couplings": 2020,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_0",
+      "model": "Lucas",
+      "variables": 822,
+      "couplings": 8964,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_1",
+      "model": "CO",
+      "variables": 225,
+      "couplings": 3109,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_1",
+      "model": "COL",
+      "variables": 225,
+      "couplings": 3109,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_1",
+      "model": "CH",
+      "variables": 88,
+      "couplings": 250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_1",
+      "model": "CHL",
+      "variables": 88,
+      "couplings": 250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_1",
+      "model": "Chitty",
+      "variables": 588,
+      "couplings": 2020,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_1",
+      "model": "Lucas",
+      "variables": 822,
+      "couplings": 8964,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_2",
+      "model": "CO",
+      "variables": 225,
+      "couplings": 3110,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_2",
+      "model": "COL",
+      "variables": 225,
+      "couplings": 3110,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_2",
+      "model": "CH",
+      "variables": 88,
+      "couplings": 251,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_2",
+      "model": "CHL",
+      "variables": 88,
+      "couplings": 251,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_2",
+      "model": "Chitty",
+      "variables": 588,
+      "couplings": 2020,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_2",
+      "model": "Lucas",
+      "variables": 822,
+      "couplings": 8964,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_3",
+      "model": "CO",
+      "variables": 225,
+      "couplings": 3109,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_3",
+      "model": "COL",
+      "variables": 225,
+      "couplings": 3109,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_3",
+      "model": "CH",
+      "variables": 88,
+      "couplings": 250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_3",
+      "model": "CHL",
+      "variables": 88,
+      "couplings": 250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_3",
+      "model": "Chitty",
+      "variables": 588,
+      "couplings": 2020,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_3",
+      "model": "Lucas",
+      "variables": 822,
+      "couplings": 8964,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_4",
+      "model": "CO",
+      "variables": 225,
+      "couplings": 3113,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_4",
+      "model": "COL",
+      "variables": 225,
+      "couplings": 3113,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_4",
+      "model": "CH",
+      "variables": 88,
+      "couplings": 254,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_4",
+      "model": "CHL",
+      "variables": 88,
+      "couplings": 254,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_4",
+      "model": "Chitty",
+      "variables": 588,
+      "couplings": 2020,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n20_4",
+      "model": "Lucas",
+      "variables": 822,
+      "couplings": 8964,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_0",
+      "model": "CO",
+      "variables": 555,
+      "couplings": 13829,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_0",
+      "model": "COL",
+      "variables": 555,
+      "couplings": 13829,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_0",
+      "model": "CH",
+      "variables": 148,
+      "couplings": 428,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_0",
+      "model": "CHL",
+      "variables": 148,
+      "couplings": 428,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_0",
+      "model": "Chitty",
+      "variables": 1702,
+      "couplings": 6066,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_0",
+      "model": "Lucas",
+      "variables": 2084,
+      "couplings": 33862,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_1",
+      "model": "CO",
+      "variables": 554,
+      "couplings": 13805,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_1",
+      "model": "COL",
+      "variables": 554,
+      "couplings": 13805,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_1",
+      "model": "CH",
+      "variables": 145,
+      "couplings": 398,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_1",
+      "model": "CHL",
+      "variables": 145,
+      "couplings": 398,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_1",
+      "model": "Chitty",
+      "variables": 1702,
+      "couplings": 6066,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_1",
+      "model": "Lucas",
+      "variables": 2084,
+      "couplings": 33862,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_2",
+      "model": "CO",
+      "variables": 555,
+      "couplings": 13820,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_2",
+      "model": "COL",
+      "variables": 555,
+      "couplings": 13820,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_2",
+      "model": "CH",
+      "variables": 148,
+      "couplings": 419,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_2",
+      "model": "CHL",
+      "variables": 148,
+      "couplings": 419,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_2",
+      "model": "Chitty",
+      "variables": 1702,
+      "couplings": 6066,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_2",
+      "model": "Lucas",
+      "variables": 2084,
+      "couplings": 33862,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_3",
+      "model": "CO",
+      "variables": 555,
+      "couplings": 13821,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_3",
+      "model": "COL",
+      "variables": 555,
+      "couplings": 13821,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_3",
+      "model": "CH",
+      "variables": 148,
+      "couplings": 420,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_3",
+      "model": "CHL",
+      "variables": 148,
+      "couplings": 420,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_3",
+      "model": "Chitty",
+      "variables": 1702,
+      "couplings": 6066,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_3",
+      "model": "Lucas",
+      "variables": 2084,
+      "couplings": 33862,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_4",
+      "model": "CO",
+      "variables": 554,
+      "couplings": 13815,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_4",
+      "model": "COL",
+      "variables": 554,
+      "couplings": 13815,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_4",
+      "model": "CH",
+      "variables": 145,
+      "couplings": 408,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_4",
+      "model": "CHL",
+      "variables": 145,
+      "couplings": 408,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_4",
+      "model": "Chitty",
+      "variables": 1702,
+      "couplings": 6066,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_grid_narrow_n32_4",
+      "model": "Lucas",
+      "variables": 2084,
+      "couplings": 33862,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_0",
+      "model": "CO",
+      "variables": 88,
+      "couplings": 616,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_0",
+      "model": "COL",
+      "variables": 88,
+      "couplings": 616,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_0",
+      "model": "CH",
+      "variables": 57,
+      "couplings": 178,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_0",
+      "model": "CHL",
+      "variables": 57,
+      "couplings": 178,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_0",
+      "model": "Chitty",
+      "variables": 234,
+      "couplings": 810,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_0",
+      "model": "Lucas",
+      "variables": 326,
+      "couplings": 2426,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_1",
+      "model": "CO",
+      "variables": 88,
+      "couplings": 617,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_1",
+      "model": "COL",
+      "variables": 88,
+      "couplings": 617,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_1",
+      "model": "CH",
+      "variables": 53,
+      "couplings": 155,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_1",
+      "model": "CHL",
+      "variables": 53,
+      "couplings": 155,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_1",
+      "model": "Chitty",
+      "variables": 234,
+      "couplings": 810,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_1",
+      "model": "Lucas",
+      "variables": 326,
+      "couplings": 2426,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_2",
+      "model": "CO",
+      "variables": 88,
+      "couplings": 616,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_2",
+      "model": "COL",
+      "variables": 88,
+      "couplings": 616,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_2",
+      "model": "CH",
+      "variables": 53,
+      "couplings": 160,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_2",
+      "model": "CHL",
+      "variables": 53,
+      "couplings": 160,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_2",
+      "model": "Chitty",
+      "variables": 234,
+      "couplings": 810,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_2",
+      "model": "Lucas",
+      "variables": 326,
+      "couplings": 2426,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_3",
+      "model": "CO",
+      "variables": 88,
+      "couplings": 613,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_3",
+      "model": "COL",
+      "variables": 88,
+      "couplings": 613,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_3",
+      "model": "CH",
+      "variables": 53,
+      "couplings": 151,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_3",
+      "model": "CHL",
+      "variables": 53,
+      "couplings": 151,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_3",
+      "model": "Chitty",
+      "variables": 234,
+      "couplings": 810,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_3",
+      "model": "Lucas",
+      "variables": 326,
+      "couplings": 2426,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_4",
+      "model": "CO",
+      "variables": 88,
+      "couplings": 615,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_4",
+      "model": "COL",
+      "variables": 88,
+      "couplings": 615,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_4",
+      "model": "CH",
+      "variables": 57,
+      "couplings": 177,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_4",
+      "model": "CHL",
+      "variables": 57,
+      "couplings": 177,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_4",
+      "model": "Chitty",
+      "variables": 234,
+      "couplings": 810,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n12_4",
+      "model": "Lucas",
+      "variables": 326,
+      "couplings": 2426,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_0",
+      "model": "CO",
+      "variables": 228,
+      "couplings": 3121,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_0",
+      "model": "COL",
+      "variables": 228,
+      "couplings": 3121,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_0",
+      "model": "CH",
+      "variables": 95,
+      "couplings": 289,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_0",
+      "model": "CHL",
+      "variables": 95,
+      "couplings": 289,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_0",
+      "model": "Chitty",
+      "variables": 630,
+      "couplings": 2250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_0",
+      "model": "Lucas",
+      "variables": 864,
+      "couplings": 9544,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_1",
+      "model": "CO",
+      "variables": 228,
+      "couplings": 3124,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_1",
+      "model": "COL",
+      "variables": 228,
+      "couplings": 3124,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_1",
+      "model": "CH",
+      "variables": 109,
+      "couplings": 385,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_1",
+      "model": "CHL",
+      "variables": 109,
+      "couplings": 385,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_1",
+      "model": "Chitty",
+      "variables": 630,
+      "couplings": 2250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_1",
+      "model": "Lucas",
+      "variables": 864,
+      "couplings": 9544,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_2",
+      "model": "CO",
+      "variables": 228,
+      "couplings": 3124,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_2",
+      "model": "COL",
+      "variables": 228,
+      "couplings": 3124,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_2",
+      "model": "CH",
+      "variables": 108,
+      "couplings": 373,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_2",
+      "model": "CHL",
+      "variables": 108,
+      "couplings": 373,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_2",
+      "model": "Chitty",
+      "variables": 630,
+      "couplings": 2250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_2",
+      "model": "Lucas",
+      "variables": 864,
+      "couplings": 9544,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_3",
+      "model": "CO",
+      "variables": 228,
+      "couplings": 3127,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_3",
+      "model": "COL",
+      "variables": 228,
+      "couplings": 3127,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_3",
+      "model": "CH",
+      "variables": 107,
+      "couplings": 367,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_3",
+      "model": "CHL",
+      "variables": 107,
+      "couplings": 367,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_3",
+      "model": "Chitty",
+      "variables": 630,
+      "couplings": 2250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_3",
+      "model": "Lucas",
+      "variables": 864,
+      "couplings": 9544,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_4",
+      "model": "CO",
+      "variables": 228,
+      "couplings": 3124,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_4",
+      "model": "COL",
+      "variables": 228,
+      "couplings": 3124,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_4",
+      "model": "CH",
+      "variables": 107,
+      "couplings": 364,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_4",
+      "model": "CHL",
+      "variables": 107,
+      "couplings": 364,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_4",
+      "model": "Chitty",
+      "variables": 630,
+      "couplings": 2250,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n20_4",
+      "model": "Lucas",
+      "variables": 864,
+      "couplings": 9544,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_0",
+      "model": "CO",
+      "variables": 558,
+      "couplings": 13839,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_0",
+      "model": "COL",
+      "variables": 558,
+      "couplings": 13839,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_0",
+      "model": "CH",
+      "variables": 192,
+      "couplings": 750,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_0",
+      "model": "CHL",
+      "variables": 192,
+      "couplings": 750,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_0",
+      "model": "Chitty",
+      "variables": 1776,
+      "couplings": 6480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_0",
+      "model": "Lucas",
+      "variables": 2150,
+      "couplings": 35174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_1",
+      "model": "CO",
+      "variables": 558,
+      "couplings": 13843,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_1",
+      "model": "COL",
+      "variables": 558,
+      "couplings": 13843,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_1",
+      "model": "CH",
+      "variables": 189,
+      "couplings": 715,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_1",
+      "model": "CHL",
+      "variables": 189,
+      "couplings": 715,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_1",
+      "model": "Chitty",
+      "variables": 1776,
+      "couplings": 6480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_1",
+      "model": "Lucas",
+      "variables": 2150,
+      "couplings": 35174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_2",
+      "model": "CO",
+      "variables": 558,
+      "couplings": 13837,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_2",
+      "model": "COL",
+      "variables": 558,
+      "couplings": 13837,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_2",
+      "model": "CH",
+      "variables": 205,
+      "couplings": 916,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_2",
+      "model": "CHL",
+      "variables": 205,
+      "couplings": 916,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_2",
+      "model": "Chitty",
+      "variables": 1776,
+      "couplings": 6480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_2",
+      "model": "Lucas",
+      "variables": 2150,
+      "couplings": 35174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_3",
+      "model": "CO",
+      "variables": 558,
+      "couplings": 13838,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_3",
+      "model": "COL",
+      "variables": 558,
+      "couplings": 13838,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_3",
+      "model": "CH",
+      "variables": 184,
+      "couplings": 668,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_3",
+      "model": "CHL",
+      "variables": 184,
+      "couplings": 668,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_3",
+      "model": "Chitty",
+      "variables": 1776,
+      "couplings": 6480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_3",
+      "model": "Lucas",
+      "variables": 2150,
+      "couplings": 35174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_4",
+      "model": "CO",
+      "variables": 558,
+      "couplings": 13836,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_4",
+      "model": "COL",
+      "variables": 558,
+      "couplings": 13836,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_4",
+      "model": "CH",
+      "variables": 190,
+      "couplings": 723,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_4",
+      "model": "CHL",
+      "variables": 190,
+      "couplings": 723,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_4",
+      "model": "Chitty",
+      "variables": 1776,
+      "couplings": 6480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_regular3_n32_4",
+      "model": "Lucas",
+      "variables": 2150,
+      "couplings": 35174,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_0",
+      "model": "CO",
+      "variables": 126,
+      "couplings": 1095,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_0",
+      "model": "COL",
+      "variables": 126,
+      "couplings": 1095,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_0",
+      "model": "CH",
+      "variables": 112,
+      "couplings": 828,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_0",
+      "model": "CHL",
+      "variables": 112,
+      "couplings": 828,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_0",
+      "model": "Chitty",
+      "variables": 494,
+      "couplings": 3354,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_0",
+      "model": "Lucas",
+      "variables": 586,
+      "couplings": 5528,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_1",
+      "model": "CO",
+      "variables": 123,
+      "couplings": 1036,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_1",
+      "model": "COL",
+      "variables": 123,
+      "couplings": 1036,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_1",
+      "model": "CH",
+      "variables": 108,
+      "couplings": 757,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_1",
+      "model": "CHL",
+      "variables": 108,
+      "couplings": 757,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_1",
+      "model": "Chitty",
+      "variables": 468,
+      "couplings": 3096,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_1",
+      "model": "Lucas",
+      "variables": 560,
+      "couplings": 5216,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_2",
+      "model": "CO",
+      "variables": 124,
+      "couplings": 1054,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_2",
+      "model": "COL",
+      "variables": 124,
+      "couplings": 1054,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_2",
+      "model": "CH",
+      "variables": 109,
+      "couplings": 778,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_2",
+      "model": "CHL",
+      "variables": 109,
+      "couplings": 778,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_2",
+      "model": "Chitty",
+      "variables": 481,
+      "couplings": 3189,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_2",
+      "model": "Lucas",
+      "variables": 573,
+      "couplings": 5354,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_3",
+      "model": "CO",
+      "variables": 139,
+      "couplings": 1315,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_3",
+      "model": "COL",
+      "variables": 139,
+      "couplings": 1315,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_3",
+      "model": "CH",
+      "variables": 130,
+      "couplings": 1123,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_3",
+      "model": "CHL",
+      "variables": 130,
+      "couplings": 1123,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_3",
+      "model": "Chitty",
+      "variables": 585,
+      "couplings": 4629,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_3",
+      "model": "Lucas",
+      "variables": 677,
+      "couplings": 6806,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_4",
+      "model": "CO",
+      "variables": 130,
+      "couplings": 1130,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_4",
+      "model": "COL",
+      "variables": 130,
+      "couplings": 1130,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_4",
+      "model": "CH",
+      "variables": 115,
+      "couplings": 848,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_4",
+      "model": "CHL",
+      "variables": 115,
+      "couplings": 848,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_4",
+      "model": "Chitty",
+      "variables": 520,
+      "couplings": 3744,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n12_4",
+      "model": "Lucas",
+      "variables": 612,
+      "couplings": 5906,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_0",
+      "model": "CO",
+      "variables": 398,
+      "couplings": 6371,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_0",
+      "model": "COL",
+      "variables": 398,
+      "couplings": 6371,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_0",
+      "model": "CH",
+      "variables": 364,
+      "couplings": 5150,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_0",
+      "model": "CHL",
+      "variables": 364,
+      "couplings": 5150,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_0",
+      "model": "Chitty",
+      "variables": 2499,
+      "couplings": 30925,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_0",
+      "model": "Lucas",
+      "variables": 2733,
+      "couplings": 44574,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_1",
+      "model": "CO",
+      "variables": 370,
+      "couplings": 5421,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_1",
+      "model": "COL",
+      "variables": 370,
+      "couplings": 5421,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_1",
+      "model": "CH",
+      "variables": 329,
+      "couplings": 3984,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_1",
+      "model": "CHL",
+      "variables": 329,
+      "couplings": 3984,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_1",
+      "model": "Chitty",
+      "variables": 2184,
+      "couplings": 24020,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_1",
+      "model": "Lucas",
+      "variables": 2418,
+      "couplings": 37634,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_2",
+      "model": "CO",
+      "variables": 370,
+      "couplings": 5520,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_2",
+      "model": "COL",
+      "variables": 370,
+      "couplings": 5520,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_2",
+      "model": "CH",
+      "variables": 331,
+      "couplings": 4146,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_2",
+      "model": "CHL",
+      "variables": 331,
+      "couplings": 4146,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_2",
+      "model": "Chitty",
+      "variables": 2205,
+      "couplings": 24255,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_2",
+      "model": "Lucas",
+      "variables": 2439,
+      "couplings": 37984,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_3",
+      "model": "CO",
+      "variables": 400,
+      "couplings": 6366,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_3",
+      "model": "COL",
+      "variables": 400,
+      "couplings": 6366,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_3",
+      "model": "CH",
+      "variables": 365,
+      "couplings": 5109,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_3",
+      "model": "CHL",
+      "variables": 365,
+      "couplings": 5109,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_3",
+      "model": "Chitty",
+      "variables": 2520,
+      "couplings": 31540,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_3",
+      "model": "Lucas",
+      "variables": 2754,
+      "couplings": 45114,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_4",
+      "model": "CO",
+      "variables": 357,
+      "couplings": 5186,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_4",
+      "model": "COL",
+      "variables": 357,
+      "couplings": 5186,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_4",
+      "model": "CH",
+      "variables": 318,
+      "couplings": 3818,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_4",
+      "model": "CHL",
+      "variables": 318,
+      "couplings": 3818,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_4",
+      "model": "Chitty",
+      "variables": 2058,
+      "couplings": 21210,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n20_4",
+      "model": "Lucas",
+      "variables": 2292,
+      "couplings": 34834,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_0",
+      "model": "CO",
+      "variables": 1057,
+      "couplings": 27012,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_0",
+      "model": "COL",
+      "variables": 1057,
+      "couplings": 27012,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_0",
+      "model": "CH",
+      "variables": 991,
+      "couplings": 22803,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_0",
+      "model": "CHL",
+      "variables": 991,
+      "couplings": 22803,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_0",
+      "model": "Chitty",
+      "variables": 11174,
+      "couplings": 217566,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_0",
+      "model": "Lucas",
+      "variables": 10532,
+      "couplings": 272246,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_1",
+      "model": "CO",
+      "variables": 1073,
+      "couplings": 27971,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_1",
+      "model": "COL",
+      "variables": 1073,
+      "couplings": 27971,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_1",
+      "model": "CH",
+      "variables": 1014,
+      "couplings": 24203,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_1",
+      "model": "CHL",
+      "variables": 1014,
+      "couplings": 24203,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_1",
+      "model": "Chitty",
+      "variables": 11581,
+      "couplings": 233991,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_1",
+      "model": "Lucas",
+      "variables": 10895,
+      "couplings": 285750,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_2",
+      "model": "CO",
+      "variables": 1044,
+      "couplings": 26646,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_2",
+      "model": "COL",
+      "variables": 1044,
+      "couplings": 26646,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_2",
+      "model": "CH",
+      "variables": 976,
+      "couplings": 22305,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_2",
+      "model": "CHL",
+      "variables": 976,
+      "couplings": 22305,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_2",
+      "model": "Chitty",
+      "variables": 11026,
+      "couplings": 212166,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_2",
+      "model": "Lucas",
+      "variables": 10400,
+      "couplings": 267590,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_3",
+      "model": "CO",
+      "variables": 1041,
+      "couplings": 26218,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_3",
+      "model": "COL",
+      "variables": 1041,
+      "couplings": 26218,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_3",
+      "model": "CH",
+      "variables": 981,
+      "couplings": 22312,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_3",
+      "model": "CHL",
+      "variables": 981,
+      "couplings": 22312,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_3",
+      "model": "Chitty",
+      "variables": 10952,
+      "couplings": 208476,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_3",
+      "model": "Lucas",
+      "variables": 10334,
+      "couplings": 264822,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_4",
+      "model": "CO",
+      "variables": 1055,
+      "couplings": 27728,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_4",
+      "model": "COL",
+      "variables": 1055,
+      "couplings": 27728,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_4",
+      "model": "CH",
+      "variables": 989,
+      "couplings": 23480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_4",
+      "model": "CHL",
+      "variables": 989,
+      "couplings": 23480,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_4",
+      "model": "Chitty",
+      "variables": 11211,
+      "couplings": 219249,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "study_er60_n32_4",
+      "model": "Lucas",
+      "variables": 10565,
+      "couplings": 273558,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b01",
+      "model": "CO",
+      "variables": 1301,
+      "couplings": 55922,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b01",
+      "model": "COL",
+      "variables": 1301,
+      "couplings": 55922,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b01",
+      "model": "CH",
+      "variables": 207,
+      "couplings": 788,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b01",
+      "model": "CHL",
+      "variables": 207,
+      "couplings": 788,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b01",
+      "model": "Chitty",
+      "variables": 2079,
+      "couplings": 9064,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b01",
+      "model": "Lucas",
+      "variables": 4554,
+      "couplings": 109491,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b02",
+      "model": "CO",
+      "variables": 1299,
+      "couplings": 55797,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b02",
+      "model": "COL",
+      "variables": 1299,
+      "couplings": 55797,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b02",
+      "model": "CH",
+      "variables": 211,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b02",
+      "model": "CHL",
+      "variables": 211,
+      "couplings": 672,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b02",
+      "model": "Chitty",
+      "variables": 3087,
+      "couplings": 12396,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b02",
+      "model": "Lucas",
+      "variables": 4550,
+      "couplings": 108762,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b03",
+      "model": "CO",
+      "variables": 1301,
+      "couplings": 55726,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b03",
+      "model": "COL",
+      "variables": 1301,
+      "couplings": 55726,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b03",
+      "model": "CH",
+      "variables": 216,
+      "couplings": 640,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b03",
+      "model": "CHL",
+      "variables": 216,
+      "couplings": 640,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b03",
+      "model": "Chitty",
+      "variables": 6111,
+      "couplings": 25560,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b03",
+      "model": "Lucas",
+      "variables": 4538,
+      "couplings": 108650,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b04",
+      "model": "CO",
+      "variables": 1372,
+      "couplings": 56641,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b04",
+      "model": "COL",
+      "variables": 1372,
+      "couplings": 56641,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b04",
+      "model": "CH",
+      "variables": 397,
+      "couplings": 2764,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b04",
+      "model": "CHL",
+      "variables": 397,
+      "couplings": 2764,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b04",
+      "model": "Chitty",
+      "variables": 3300,
+      "couplings": 18304,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b04",
+      "model": "Lucas",
+      "variables": 6441,
+      "couplings": 165966,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b05",
+      "model": "CO",
+      "variables": 1372,
+      "couplings": 56565,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b05",
+      "model": "COL",
+      "variables": 1372,
+      "couplings": 56565,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b05",
+      "model": "CH",
+      "variables": 401,
+      "couplings": 2826,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b05",
+      "model": "CHL",
+      "variables": 401,
+      "couplings": 2826,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b05",
+      "model": "Chitty",
+      "variables": 4900,
+      "couplings": 27312,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b05",
+      "model": "Lucas",
+      "variables": 6437,
+      "couplings": 165787,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b06",
+      "model": "CO",
+      "variables": 1373,
+      "couplings": 56377,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b06",
+      "model": "COL",
+      "variables": 1373,
+      "couplings": 56377,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b06",
+      "model": "CH",
+      "variables": 396,
+      "couplings": 2413,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b06",
+      "model": "CHL",
+      "variables": 396,
+      "couplings": 2413,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b06",
+      "model": "Chitty",
+      "variables": 9700,
+      "couplings": 52800,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    },
+    {
+      "instance": "b06",
+      "model": "Lucas",
+      "variables": 6425,
+      "couplings": 165000,
+      "all_coefficients_and_offset_equal": true,
+      "optimal_tree_witness_energy_and_decoding_match": true,
+      "chitty_weight_source": "saved"
+    }
+  ],
+  "wall_seconds": 37.17198141699191,
+  "audit_script_sha256": "45d624f31735ab96f0045902a2b908694ecedaffed592d7e40357ae35292a01b",
+  "limits": [
+    "Finite-instance implementation audit, not a formal universal correctness proof",
+    "Chitty penalty calibration is a legacy bounded adaptation of published section 3.7",
+    "Fowler uses the manuscript's common P=U+1, not thesis default (n-1)*maxcost+1"
+  ]
+}

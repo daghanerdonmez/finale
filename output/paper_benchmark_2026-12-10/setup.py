@@ -23,6 +23,7 @@ def main():
     if hashlib.sha256(archive.read_bytes()).hexdigest() != expected["archive_sha256"]:
         raise SystemExit("Seed archive checksum mismatch")
     extracted = skipped = 0
+    weight_conflicts = []
     with tarfile.open(archive, "r:gz") as source:
         for member in source:
             relative = PurePosixPath(member.name)
@@ -40,6 +41,12 @@ def main():
                              or "/verified_optima_2026-12-10/" in member.name)
                 if immutable and hashlib.sha256(target.read_bytes()).hexdigest() != expected["files"][member.name]:
                     raise RuntimeError(f"Existing immutable input differs: {member.name}")
+                if "/paper_benchmark_2026-12-10/weights/" in member.name:
+                    existing = json.loads(target.read_text())
+                    incoming = json.loads(data)
+                    if existing["weights"] != incoming["weights"]:
+                        weight_conflicts.append(dict(instance=target.stem,
+                            preserved_weights=existing["weights"], seed_weights=incoming["weights"]))
                 skipped += 1
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -47,12 +54,18 @@ def main():
                 stream.write(data)
             extracted += 1
     print(f"Seed restored: {extracted} files; preserved: {skipped} existing files", flush=True)
+    if weight_conflicts:
+        (HERE / "setup_weight_conflicts.json").write_text(json.dumps(weight_conflicts,indent=2)+"\n")
+        print(f"Preserved {len(weight_conflicts)} existing Chitty coefficient pairs differing from the seed; "
+              "see setup_weight_conflicts.json for cross-computer analysis.",flush=True)
     if not args.skip_install:
         environment = HERE / ".venv"
         if not (environment / "pyvenv.cfg").exists():
             venv.EnvBuilder(with_pip=True).create(environment)
         python = environment / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
         subprocess.run([str(python), "-m", "pip", "install", "-r", str(HERE / "requirements.lock")], check=True)
+        # Repair diagnostics from any early runner without rerunning sampling.
+        subprocess.run([str(python), str(HERE / "repair_objectives.py")], check=True)
         subprocess.run([str(python), str(HERE / "benchmark.py"), "status"], check=True)
     print("Ready. Run the Toshiba command from README.md.", flush=True)
 

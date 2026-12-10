@@ -1,4 +1,4 @@
-"""106 instances, six QUBOs, three repeats; import matching legacy runs first."""
+"""51 solver instances, six QUBOs, three repeats; preserve matching saved runs."""
 from __future__ import annotations
 import argparse
 from collections import Counter
@@ -55,7 +55,7 @@ def save(path, obj):
     temporary.replace(path)
 
 
-def cases():
+def cases(all_instances=False):
     panels = read(OLD / "panels.json")
     ids = panels["structure"] + [i for i in panels["main"] if not i.startswith("study_")]
     assert len(ids) == len(set(ids)) == 106
@@ -66,7 +66,13 @@ def cases():
         reference = read(OPT / "instances" / f"{case_id}.json")
         assert reference["verified"] and reference["source_sha256"] == sha(path)
         result[case_id] = (case, reference)
-    return result
+    if all_instances:
+        return result
+    selected = {key: value for key, value in result.items()
+                if (value[0]["family"] in ("grid_narrow", "regular3", "er60")
+                    and value[0]["n"] in (12,20,32)) or value[0]["panel"] == "benchmark"}
+    assert len(selected) == 51
+    return selected
 
 
 def result_path(solver, case_id, model, budget, repeat):
@@ -108,8 +114,9 @@ def summarize(solver, data):
             writer.writeheader()
             writer.writerows(rows)
         tmp.replace(directory / "summary.csv")
-    report = dict(total=3816, completed=len(rows), reused=sum(bool(r["reused"]) for r in rows),
-                  pending=3816-len(rows), fraction=len(rows)/3816)
+    total = len(plan(solver, data))
+    report = dict(total=total, completed=len(rows), reused=sum(bool(r["reused"]) for r in rows),
+                  pending=total-len(rows), fraction=len(rows)/total)
     save(directory / "status.json", report)
     size_rows = []
     for path in sorted((HERE / "sizes").glob("*.json")):
@@ -387,7 +394,7 @@ def execute(solver, limit=None, selected_cases=None, selected_models=None):
             raise RuntimeError("Protocol mismatch; no jobs submitted")
         save(HERE / "protocol_before_empty_result_fix.json", saved_protocol)
         save(HERE / "protocol.json", current_protocol)
-        print("Applied compatible empty-result handling fix; saved runs preserved.", flush=True)
+        print("Applied compatible runner update; saved runs preserved.", flush=True)
     lock_path = HERE / solver / ".lock"
     lock_path.parent.mkdir(exist_ok=True)
     with lock_path.open("a") as lock:
@@ -397,8 +404,25 @@ def execute(solver, limit=None, selected_cases=None, selected_models=None):
             jobs = [j for j in jobs if j[0] in selected_cases]
         if selected_models:
             jobs = [j for j in jobs if j[1] in selected_models]
-        completed = sum(result_path(solver, *j).exists() for j in jobs)
-        pending = [j for j in jobs if not result_path(solver, *j).exists()]
+        saved_jobs = set()
+        for job in jobs:
+            path = result_path(solver, *job)
+            if not path.exists():
+                continue
+            row = read(path)
+            case_id, model, budget, repeat = job
+            reference = data[case_id][1]
+            expected = dict(instance=case_id, model=model, budget=budget, repeat=repeat,
+                            optimum=reference["optimum"], instance_sha256=reference["source_sha256"])
+            if any(row.get(key) != value for key,value in expected.items()):
+                raise RuntimeError(f"Saved run metadata mismatch: {path.name}; file preserved")
+            best = row.get("best_cost")
+            assert row["found_feasible"] == (best is not None)
+            assert row["found_optimum"] == (best == reference["optimum"])
+            assert best is None or best >= reference["optimum"]
+            saved_jobs.add(job)
+        completed = len(saved_jobs)
+        pending = [j for j in jobs if j not in saved_jobs]
         print(f"{solver}: total={len(jobs)}, saved={completed}, missing={len(pending)}; repeats=3", flush=True)
         if not pending:
             summarize(solver, data)
@@ -495,6 +519,10 @@ def main():
     elif args.stage == "status":
         data = cases()
         print(json.dumps({s: summarize(s, data) for s in ("openjij", "toshiba")}, indent=2))
+        save(HERE / "plan.json", dict(instances=list(data), models=MODELS, repeats=3,
+             solver_instance_count=51, size_instance_count=106,
+             solver_families=["grid_narrow","regular3","er60","SteinLib B"],
+             synthetic_sizes=[12,20,32], runs_per_solver=len(plan("openjij",data))))
     else:
         execute(args.stage, args.limit, args.cases, args.models)
 

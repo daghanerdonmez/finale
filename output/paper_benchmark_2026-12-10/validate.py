@@ -59,8 +59,9 @@ def main():
         json.dumps(measured, allow_nan=False)
         checks.append(dict(test="actual 100-read measurement and JSON serialization", model=name))
     data = b.cases()
+    witness_cases = b.cases(all_instances=True)
     for case_id in ("study_grid_narrow_n12_0", "study_complete_n12_0"):
-        case, reference = data[case_id]
+        case, reference = witness_cases[case_id]
         problem = b.legacy.problem_of(case)
         tree = b.nx.Graph()
         tree.add_weighted_edges_from(reference["tree_edges"])
@@ -118,7 +119,7 @@ def main():
     hashes = {p: b.sha(p) for solver in ("openjij", "toshiba") for p in (b.HERE/solver/"runs").glob("*.json")}
     b.import_legacy(data)
     assert all(b.sha(path) == value for path, value in hashes.items())
-    checks.append(dict(test="1836 imported run checkpoints unchanged on repeated import", passed=True))
+    checks.append(dict(test="saved run checkpoints unchanged on repeated import", checked=len(hashes), passed=True))
     b.save(b.HERE / "validation.json", dict(passed=True, cloud_jobs_sent=0, checks=checks))
     print("PASS: local preflight; Toshiba jobs sent: 0; benchmark runs created: 0", flush=True)
 

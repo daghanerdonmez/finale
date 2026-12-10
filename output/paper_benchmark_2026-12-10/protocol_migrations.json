@@ -28,5 +28,25 @@
     "from": "e45e0e99f11eea2b0425167d1fbfec83b99f2ff25da9669269dd69823255efcb",
     "to": "fe479c8d604b0686bd439a56250c4d4665d7ee42670327fbe0efc5fa4f8c21d4",
     "reason": "Objective integer accumulation fix and optional model filter; budgets unchanged"
+  },
+  {
+    "from": "5c3d2fecec1a98d05204b4e5c48eaafb0e6358f2f4e1e921e468454bcdc538cf",
+    "to": "cda32fc692a8aa9a03f1a7eb69861dab7803e387d79017fb310bb8a011286744",
+    "reason": "51-instance solver panel; same six models, budgets, coefficients and seeds; preserve all compatible checkpoints"
+  },
+  {
+    "from": "e45e0e99f11eea2b0425167d1fbfec83b99f2ff25da9669269dd69823255efcb",
+    "to": "cda32fc692a8aa9a03f1a7eb69861dab7803e387d79017fb310bb8a011286744",
+    "reason": "51-instance solver panel; same six models, budgets, coefficients and seeds; preserve all compatible checkpoints"
+  },
+  {
+    "from": "fe479c8d604b0686bd439a56250c4d4665d7ee42670327fbe0efc5fa4f8c21d4",
+    "to": "cda32fc692a8aa9a03f1a7eb69861dab7803e387d79017fb310bb8a011286744",
+    "reason": "51-instance solver panel; same six models, budgets, coefficients and seeds; preserve all compatible checkpoints"
+  },
+  {
+    "from": "80b6468a20ee0403c45f74498db9299c89695332e648d0be727160659aff7910",
+    "to": "cda32fc692a8aa9a03f1a7eb69861dab7803e387d79017fb310bb8a011286744",
+    "reason": "51-instance solver panel; same six models, budgets, coefficients and seeds; preserve all compatible checkpoints"
   }
 ]

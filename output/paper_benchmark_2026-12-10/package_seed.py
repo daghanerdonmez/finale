@@ -36,6 +36,9 @@ def main():
     for name in ("protocol.json", "plan.json", "reuse_audit.json", "validation.json", "model_sizes.csv",
                  "openjij/status.json", "openjij/summary.csv", "toshiba/status.json", "toshiba/summary.csv"):
         files.append(HERE / name)
+    for name in ("formulation_audit.json", "objective_repair_report.json"):
+        if (HERE / name).exists():
+            files.append(HERE / name)
     manifest = {}
     counts = Counter()
     archive_path = HERE / "seed_data.tar.gz"

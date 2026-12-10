@@ -1,0 +1,637 @@
+instance,model,family,n,variables,couplings,method
+study_grid_narrow_n12_0,CO,grid_narrow,12,84,590,legacy constructed QUBO count
+study_grid_narrow_n12_0,COL,grid_narrow,12,84,590,legacy constructed QUBO count
+study_grid_narrow_n12_0,CH,grid_narrow,12,45,113,legacy constructed QUBO count
+study_grid_narrow_n12_0,CHL,grid_narrow,12,45,113,legacy constructed QUBO count
+study_grid_narrow_n12_1,CO,grid_narrow,12,84,584,legacy constructed QUBO count
+study_grid_narrow_n12_1,COL,grid_narrow,12,84,584,legacy constructed QUBO count
+study_grid_narrow_n12_1,CH,grid_narrow,12,45,107,legacy constructed QUBO count
+study_grid_narrow_n12_1,CHL,grid_narrow,12,45,107,legacy constructed QUBO count
+study_grid_narrow_n12_2,CO,grid_narrow,12,85,600,legacy constructed QUBO count
+study_grid_narrow_n12_2,COL,grid_narrow,12,85,600,legacy constructed QUBO count
+study_grid_narrow_n12_2,CH,grid_narrow,12,48,129,legacy constructed QUBO count
+study_grid_narrow_n12_2,CHL,grid_narrow,12,48,129,legacy constructed QUBO count
+study_grid_narrow_n12_3,CO,grid_narrow,12,84,589,legacy constructed QUBO count
+study_grid_narrow_n12_3,COL,grid_narrow,12,84,589,legacy constructed QUBO count
+study_grid_narrow_n12_3,CH,grid_narrow,12,45,112,legacy constructed QUBO count
+study_grid_narrow_n12_3,CHL,grid_narrow,12,45,112,legacy constructed QUBO count
+study_grid_narrow_n12_4,CO,grid_narrow,12,84,588,legacy constructed QUBO count
+study_grid_narrow_n12_4,COL,grid_narrow,12,84,588,legacy constructed QUBO count
+study_grid_narrow_n12_4,CH,grid_narrow,12,45,111,legacy constructed QUBO count
+study_grid_narrow_n12_4,CHL,grid_narrow,12,45,111,legacy constructed QUBO count
+study_grid_narrow_n20_0,CO,grid_narrow,20,224,3095,legacy constructed QUBO count
+study_grid_narrow_n20_0,COL,grid_narrow,20,224,3095,legacy constructed QUBO count
+study_grid_narrow_n20_0,CH,grid_narrow,20,85,230,legacy constructed QUBO count
+study_grid_narrow_n20_0,CHL,grid_narrow,20,85,230,legacy constructed QUBO count
+study_grid_narrow_n20_1,CO,grid_narrow,20,225,3109,legacy constructed QUBO count
+study_grid_narrow_n20_1,COL,grid_narrow,20,225,3109,legacy constructed QUBO count
+study_grid_narrow_n20_1,CH,grid_narrow,20,88,250,legacy constructed QUBO count
+study_grid_narrow_n20_1,CHL,grid_narrow,20,88,250,legacy constructed QUBO count
+study_grid_narrow_n20_2,CO,grid_narrow,20,225,3110,legacy constructed QUBO count
+study_grid_narrow_n20_2,COL,grid_narrow,20,225,3110,legacy constructed QUBO count
+study_grid_narrow_n20_2,CH,grid_narrow,20,88,251,legacy constructed QUBO count
+study_grid_narrow_n20_2,CHL,grid_narrow,20,88,251,legacy constructed QUBO count
+study_grid_narrow_n20_3,CO,grid_narrow,20,225,3109,legacy constructed QUBO count
+study_grid_narrow_n20_3,COL,grid_narrow,20,225,3109,legacy constructed QUBO count
+study_grid_narrow_n20_3,CH,grid_narrow,20,88,250,legacy constructed QUBO count
+study_grid_narrow_n20_3,CHL,grid_narrow,20,88,250,legacy constructed QUBO count
+study_grid_narrow_n20_4,CO,grid_narrow,20,225,3113,legacy constructed QUBO count
+study_grid_narrow_n20_4,COL,grid_narrow,20,225,3113,legacy constructed QUBO count
+study_grid_narrow_n20_4,CH,grid_narrow,20,88,254,legacy constructed QUBO count
+study_grid_narrow_n20_4,CHL,grid_narrow,20,88,254,legacy constructed QUBO count
+study_grid_narrow_n32_0,CO,grid_narrow,32,555,13829,legacy constructed QUBO count
+study_grid_narrow_n32_0,COL,grid_narrow,32,555,13829,legacy constructed QUBO count
+study_grid_narrow_n32_0,CH,grid_narrow,32,148,428,legacy constructed QUBO count
+study_grid_narrow_n32_0,CHL,grid_narrow,32,148,428,legacy constructed QUBO count
+study_grid_narrow_n32_1,CO,grid_narrow,32,554,13805,legacy constructed QUBO count
+study_grid_narrow_n32_1,COL,grid_narrow,32,554,13805,legacy constructed QUBO count
+study_grid_narrow_n32_1,CH,grid_narrow,32,145,398,legacy constructed QUBO count
+study_grid_narrow_n32_1,CHL,grid_narrow,32,145,398,legacy constructed QUBO count
+study_grid_narrow_n32_2,CO,grid_narrow,32,555,13820,legacy constructed QUBO count
+study_grid_narrow_n32_2,COL,grid_narrow,32,555,13820,legacy constructed QUBO count
+study_grid_narrow_n32_2,CH,grid_narrow,32,148,419,legacy constructed QUBO count
+study_grid_narrow_n32_2,CHL,grid_narrow,32,148,419,legacy constructed QUBO count
+study_grid_narrow_n32_3,CO,grid_narrow,32,555,13821,legacy constructed QUBO count
+study_grid_narrow_n32_3,COL,grid_narrow,32,555,13821,legacy constructed QUBO count
+study_grid_narrow_n32_3,CH,grid_narrow,32,148,420,legacy constructed QUBO count
+study_grid_narrow_n32_3,CHL,grid_narrow,32,148,420,legacy constructed QUBO count
+study_grid_narrow_n32_4,CO,grid_narrow,32,554,13815,legacy constructed QUBO count
+study_grid_narrow_n32_4,COL,grid_narrow,32,554,13815,legacy constructed QUBO count
+study_grid_narrow_n32_4,CH,grid_narrow,32,145,408,legacy constructed QUBO count
+study_grid_narrow_n32_4,CHL,grid_narrow,32,145,408,legacy constructed QUBO count
+study_grid_narrow_n64_0,CO,grid_narrow,64,2139,119849,legacy constructed QUBO count
+study_grid_narrow_n64_0,COL,grid_narrow,64,2139,119849,legacy constructed QUBO count
+study_grid_narrow_n64_0,CH,grid_narrow,64,308,896,legacy constructed QUBO count
+study_grid_narrow_n64_0,CHL,grid_narrow,64,308,896,legacy constructed QUBO count
+study_grid_narrow_n64_1,CO,grid_narrow,64,2138,119834,legacy constructed QUBO count
+study_grid_narrow_n64_1,COL,grid_narrow,64,2138,119834,legacy constructed QUBO count
+study_grid_narrow_n64_1,CH,grid_narrow,64,305,875,legacy constructed QUBO count
+study_grid_narrow_n64_1,CHL,grid_narrow,64,305,875,legacy constructed QUBO count
+study_grid_narrow_n64_2,CO,grid_narrow,64,2138,119838,legacy constructed QUBO count
+study_grid_narrow_n64_2,COL,grid_narrow,64,2138,119838,legacy constructed QUBO count
+study_grid_narrow_n64_2,CH,grid_narrow,64,305,879,legacy constructed QUBO count
+study_grid_narrow_n64_2,CHL,grid_narrow,64,305,879,legacy constructed QUBO count
+study_grid_narrow_n64_3,CO,grid_narrow,64,2138,119836,legacy constructed QUBO count
+study_grid_narrow_n64_3,COL,grid_narrow,64,2138,119836,legacy constructed QUBO count
+study_grid_narrow_n64_3,CH,grid_narrow,64,305,877,legacy constructed QUBO count
+study_grid_narrow_n64_3,CHL,grid_narrow,64,305,877,legacy constructed QUBO count
+study_grid_narrow_n64_4,CO,grid_narrow,64,2138,119829,legacy constructed QUBO count
+study_grid_narrow_n64_4,COL,grid_narrow,64,2138,119829,legacy constructed QUBO count
+study_grid_narrow_n64_4,CH,grid_narrow,64,305,870,legacy constructed QUBO count
+study_grid_narrow_n64_4,CHL,grid_narrow,64,305,870,legacy constructed QUBO count
+study_regular3_n12_0,CO,regular3,12,88,616,legacy constructed QUBO count
+study_regular3_n12_0,COL,regular3,12,88,616,legacy constructed QUBO count
+study_regular3_n12_0,CH,regular3,12,57,178,legacy constructed QUBO count
+study_regular3_n12_0,CHL,regular3,12,57,178,legacy constructed QUBO count
+study_regular3_n12_1,CO,regular3,12,88,617,legacy constructed QUBO count
+study_regular3_n12_1,COL,regular3,12,88,617,legacy constructed QUBO count
+study_regular3_n12_1,CH,regular3,12,53,155,legacy constructed QUBO count
+study_regular3_n12_1,CHL,regular3,12,53,155,legacy constructed QUBO count
+study_regular3_n12_2,CO,regular3,12,88,616,legacy constructed QUBO count
+study_regular3_n12_2,COL,regular3,12,88,616,legacy constructed QUBO count
+study_regular3_n12_2,CH,regular3,12,53,160,legacy constructed QUBO count
+study_regular3_n12_2,CHL,regular3,12,53,160,legacy constructed QUBO count
+study_regular3_n12_3,CO,regular3,12,88,613,legacy constructed QUBO count
+study_regular3_n12_3,COL,regular3,12,88,613,legacy constructed QUBO count
+study_regular3_n12_3,CH,regular3,12,53,151,legacy constructed QUBO count
+study_regular3_n12_3,CHL,regular3,12,53,151,legacy constructed QUBO count
+study_regular3_n12_4,CO,regular3,12,88,615,legacy constructed QUBO count
+study_regular3_n12_4,COL,regular3,12,88,615,legacy constructed QUBO count
+study_regular3_n12_4,CH,regular3,12,57,177,legacy constructed QUBO count
+study_regular3_n12_4,CHL,regular3,12,57,177,legacy constructed QUBO count
+study_regular3_n20_0,CO,regular3,20,228,3121,legacy constructed QUBO count
+study_regular3_n20_0,COL,regular3,20,228,3121,legacy constructed QUBO count
+study_regular3_n20_0,CH,regular3,20,95,289,legacy constructed QUBO count
+study_regular3_n20_0,CHL,regular3,20,95,289,legacy constructed QUBO count
+study_regular3_n20_1,CO,regular3,20,228,3124,legacy constructed QUBO count
+study_regular3_n20_1,COL,regular3,20,228,3124,legacy constructed QUBO count
+study_regular3_n20_1,CH,regular3,20,109,385,legacy constructed QUBO count
+study_regular3_n20_1,CHL,regular3,20,109,385,legacy constructed QUBO count
+study_regular3_n20_2,CO,regular3,20,228,3124,legacy constructed QUBO count
+study_regular3_n20_2,COL,regular3,20,228,3124,legacy constructed QUBO count
+study_regular3_n20_2,CH,regular3,20,108,373,legacy constructed QUBO count
+study_regular3_n20_2,CHL,regular3,20,108,373,legacy constructed QUBO count
+study_regular3_n20_3,CO,regular3,20,228,3127,legacy constructed QUBO count
+study_regular3_n20_3,COL,regular3,20,228,3127,legacy constructed QUBO count
+study_regular3_n20_3,CH,regular3,20,107,367,legacy constructed QUBO count
+study_regular3_n20_3,CHL,regular3,20,107,367,legacy constructed QUBO count
+study_regular3_n20_4,CO,regular3,20,228,3124,legacy constructed QUBO count
+study_regular3_n20_4,COL,regular3,20,228,3124,legacy constructed QUBO count
+study_regular3_n20_4,CH,regular3,20,107,364,legacy constructed QUBO count
+study_regular3_n20_4,CHL,regular3,20,107,364,legacy constructed QUBO count
+study_regular3_n32_0,CO,regular3,32,558,13839,legacy constructed QUBO count
+study_regular3_n32_0,COL,regular3,32,558,13839,legacy constructed QUBO count
+study_regular3_n32_0,CH,regular3,32,192,750,legacy constructed QUBO count
+study_regular3_n32_0,CHL,regular3,32,192,750,legacy constructed QUBO count
+study_regular3_n32_1,CO,regular3,32,558,13843,legacy constructed QUBO count
+study_regular3_n32_1,COL,regular3,32,558,13843,legacy constructed QUBO count
+study_regular3_n32_1,CH,regular3,32,189,715,legacy constructed QUBO count
+study_regular3_n32_1,CHL,regular3,32,189,715,legacy constructed QUBO count
+study_regular3_n32_2,CO,regular3,32,558,13837,legacy constructed QUBO count
+study_regular3_n32_2,COL,regular3,32,558,13837,legacy constructed QUBO count
+study_regular3_n32_2,CH,regular3,32,205,916,legacy constructed QUBO count
+study_regular3_n32_2,CHL,regular3,32,205,916,legacy constructed QUBO count
+study_regular3_n32_3,CO,regular3,32,558,13838,legacy constructed QUBO count
+study_regular3_n32_3,COL,regular3,32,558,13838,legacy constructed QUBO count
+study_regular3_n32_3,CH,regular3,32,184,668,legacy constructed QUBO count
+study_regular3_n32_3,CHL,regular3,32,184,668,legacy constructed QUBO count
+study_regular3_n32_4,CO,regular3,32,558,13836,legacy constructed QUBO count
+study_regular3_n32_4,COL,regular3,32,558,13836,legacy constructed QUBO count
+study_regular3_n32_4,CH,regular3,32,190,723,legacy constructed QUBO count
+study_regular3_n32_4,CHL,regular3,32,190,723,legacy constructed QUBO count
+study_regular3_n64_0,CO,regular3,64,2142,119857,legacy constructed QUBO count
+study_regular3_n64_0,COL,regular3,64,2142,119857,legacy constructed QUBO count
+study_regular3_n64_0,CH,regular3,64,473,2704,legacy constructed QUBO count
+study_regular3_n64_0,CHL,regular3,64,473,2704,legacy constructed QUBO count
+study_regular3_n64_1,CO,regular3,64,2142,119855,legacy constructed QUBO count
+study_regular3_n64_1,COL,regular3,64,2142,119855,legacy constructed QUBO count
+study_regular3_n64_1,CH,regular3,64,449,2387,legacy constructed QUBO count
+study_regular3_n64_1,CHL,regular3,64,449,2387,legacy constructed QUBO count
+study_regular3_n64_2,CO,regular3,64,2142,119860,legacy constructed QUBO count
+study_regular3_n64_2,COL,regular3,64,2142,119860,legacy constructed QUBO count
+study_regular3_n64_2,CH,regular3,64,469,2719,legacy constructed QUBO count
+study_regular3_n64_2,CHL,regular3,64,469,2719,legacy constructed QUBO count
+study_regular3_n64_3,CO,regular3,64,2142,119858,legacy constructed QUBO count
+study_regular3_n64_3,COL,regular3,64,2142,119858,legacy constructed QUBO count
+study_regular3_n64_3,CH,regular3,64,470,2687,legacy constructed QUBO count
+study_regular3_n64_3,CHL,regular3,64,470,2687,legacy constructed QUBO count
+study_regular3_n64_4,CO,regular3,64,2142,119862,legacy constructed QUBO count
+study_regular3_n64_4,COL,regular3,64,2142,119862,legacy constructed QUBO count
+study_regular3_n64_4,CH,regular3,64,467,2604,legacy constructed QUBO count
+study_regular3_n64_4,CHL,regular3,64,467,2604,legacy constructed QUBO count
+study_er60_n12_0,CO,er60,12,126,1095,legacy constructed QUBO count
+study_er60_n12_0,COL,er60,12,126,1095,legacy constructed QUBO count
+study_er60_n12_0,CH,er60,12,112,828,legacy constructed QUBO count
+study_er60_n12_0,CHL,er60,12,112,828,legacy constructed QUBO count
+study_er60_n12_1,CO,er60,12,123,1036,legacy constructed QUBO count
+study_er60_n12_1,COL,er60,12,123,1036,legacy constructed QUBO count
+study_er60_n12_1,CH,er60,12,108,757,legacy constructed QUBO count
+study_er60_n12_1,CHL,er60,12,108,757,legacy constructed QUBO count
+study_er60_n12_2,CO,er60,12,124,1054,legacy constructed QUBO count
+study_er60_n12_2,COL,er60,12,124,1054,legacy constructed QUBO count
+study_er60_n12_2,CH,er60,12,109,778,legacy constructed QUBO count
+study_er60_n12_2,CHL,er60,12,109,778,legacy constructed QUBO count
+study_er60_n12_3,CO,er60,12,139,1315,legacy constructed QUBO count
+study_er60_n12_3,COL,er60,12,139,1315,legacy constructed QUBO count
+study_er60_n12_3,CH,er60,12,130,1123,legacy constructed QUBO count
+study_er60_n12_3,CHL,er60,12,130,1123,legacy constructed QUBO count
+study_er60_n12_4,CO,er60,12,130,1130,legacy constructed QUBO count
+study_er60_n12_4,COL,er60,12,130,1130,legacy constructed QUBO count
+study_er60_n12_4,CH,er60,12,115,848,legacy constructed QUBO count
+study_er60_n12_4,CHL,er60,12,115,848,legacy constructed QUBO count
+study_er60_n20_0,CO,er60,20,398,6371,legacy constructed QUBO count
+study_er60_n20_0,COL,er60,20,398,6371,legacy constructed QUBO count
+study_er60_n20_0,CH,er60,20,364,5150,legacy constructed QUBO count
+study_er60_n20_0,CHL,er60,20,364,5150,legacy constructed QUBO count
+study_er60_n20_1,CO,er60,20,370,5421,legacy constructed QUBO count
+study_er60_n20_1,COL,er60,20,370,5421,legacy constructed QUBO count
+study_er60_n20_1,CH,er60,20,329,3984,legacy constructed QUBO count
+study_er60_n20_1,CHL,er60,20,329,3984,legacy constructed QUBO count
+study_er60_n20_2,CO,er60,20,370,5520,legacy constructed QUBO count
+study_er60_n20_2,COL,er60,20,370,5520,legacy constructed QUBO count
+study_er60_n20_2,CH,er60,20,331,4146,legacy constructed QUBO count
+study_er60_n20_2,CHL,er60,20,331,4146,legacy constructed QUBO count
+study_er60_n20_3,CO,er60,20,400,6366,legacy constructed QUBO count
+study_er60_n20_3,COL,er60,20,400,6366,legacy constructed QUBO count
+study_er60_n20_3,CH,er60,20,365,5109,legacy constructed QUBO count
+study_er60_n20_3,CHL,er60,20,365,5109,legacy constructed QUBO count
+study_er60_n20_4,CO,er60,20,357,5186,legacy constructed QUBO count
+study_er60_n20_4,COL,er60,20,357,5186,legacy constructed QUBO count
+study_er60_n20_4,CH,er60,20,318,3818,legacy constructed QUBO count
+study_er60_n20_4,CHL,er60,20,318,3818,legacy constructed QUBO count
+study_er60_n32_0,CO,er60,32,1057,27012,legacy constructed QUBO count
+study_er60_n32_0,COL,er60,32,1057,27012,legacy constructed QUBO count
+study_er60_n32_0,CH,er60,32,991,22803,legacy constructed QUBO count
+study_er60_n32_0,CHL,er60,32,991,22803,legacy constructed QUBO count
+study_er60_n32_1,CO,er60,32,1073,27971,legacy constructed QUBO count
+study_er60_n32_1,COL,er60,32,1073,27971,legacy constructed QUBO count
+study_er60_n32_1,CH,er60,32,1014,24203,legacy constructed QUBO count
+study_er60_n32_1,CHL,er60,32,1014,24203,legacy constructed QUBO count
+study_er60_n32_2,CO,er60,32,1044,26646,legacy constructed QUBO count
+study_er60_n32_2,COL,er60,32,1044,26646,legacy constructed QUBO count
+study_er60_n32_2,CH,er60,32,976,22305,legacy constructed QUBO count
+study_er60_n32_2,CHL,er60,32,976,22305,legacy constructed QUBO count
+study_er60_n32_3,CO,er60,32,1041,26218,legacy constructed QUBO count
+study_er60_n32_3,COL,er60,32,1041,26218,legacy constructed QUBO count
+study_er60_n32_3,CH,er60,32,981,22312,legacy constructed QUBO count
+study_er60_n32_3,CHL,er60,32,981,22312,legacy constructed QUBO count
+study_er60_n32_4,CO,er60,32,1055,27728,legacy constructed QUBO count
+study_er60_n32_4,COL,er60,32,1055,27728,legacy constructed QUBO count
+study_er60_n32_4,CH,er60,32,989,23480,legacy constructed QUBO count
+study_er60_n32_4,CHL,er60,32,989,23480,legacy constructed QUBO count
+study_er60_n64_0,CO,er60,64,4404,233731,legacy constructed QUBO count
+study_er60_n64_0,COL,er60,64,4404,233731,legacy constructed QUBO count
+study_er60_n64_0,CH,er60,64,4231,209386,legacy constructed QUBO count
+study_er60_n64_0,CHL,er60,64,4231,209386,legacy constructed QUBO count
+study_er60_n64_1,CO,er60,64,4358,229198,legacy constructed QUBO count
+study_er60_n64_1,COL,er60,64,4358,229198,legacy constructed QUBO count
+study_er60_n64_1,CH,er60,64,4195,206422,legacy constructed QUBO count
+study_er60_n64_1,CHL,er60,64,4195,206422,legacy constructed QUBO count
+study_er60_n64_2,CO,er60,64,4381,232738,legacy constructed QUBO count
+study_er60_n64_2,COL,er60,64,4381,232738,legacy constructed QUBO count
+study_er60_n64_2,CH,er60,64,4210,208996,legacy constructed QUBO count
+study_er60_n64_2,CHL,er60,64,4210,208996,legacy constructed QUBO count
+study_er60_n64_3,CO,er60,64,4325,229123,legacy constructed QUBO count
+study_er60_n64_3,COL,er60,64,4325,229123,legacy constructed QUBO count
+study_er60_n64_3,CH,er60,64,4144,204157,legacy constructed QUBO count
+study_er60_n64_3,CHL,er60,64,4144,204157,legacy constructed QUBO count
+study_er60_n64_4,CO,er60,64,4336,230411,legacy constructed QUBO count
+study_er60_n64_4,COL,er60,64,4336,230411,legacy constructed QUBO count
+study_er60_n64_4,CH,er60,64,4165,206582,legacy constructed QUBO count
+study_er60_n64_4,CHL,er60,64,4165,206582,legacy constructed QUBO count
+study_ktree2_n12_0,CO,ktree2,12,94,746,legacy constructed QUBO count
+study_ktree2_n12_0,COL,ktree2,12,94,746,legacy constructed QUBO count
+study_ktree2_n12_0,CH,ktree2,12,57,275,legacy constructed QUBO count
+study_ktree2_n12_0,CHL,ktree2,12,57,275,legacy constructed QUBO count
+study_ktree2_n12_1,CO,ktree2,12,91,643,legacy constructed QUBO count
+study_ktree2_n12_1,COL,ktree2,12,91,643,legacy constructed QUBO count
+study_ktree2_n12_1,CH,ktree2,12,51,163,legacy constructed QUBO count
+study_ktree2_n12_1,CHL,ktree2,12,51,163,legacy constructed QUBO count
+study_ktree2_n12_2,CO,ktree2,12,90,617,legacy constructed QUBO count
+study_ktree2_n12_2,COL,ktree2,12,90,617,legacy constructed QUBO count
+study_ktree2_n12_2,CH,ktree2,12,49,134,legacy constructed QUBO count
+study_ktree2_n12_2,CHL,ktree2,12,49,134,legacy constructed QUBO count
+study_ktree2_n12_3,CO,ktree2,12,92,683,legacy constructed QUBO count
+study_ktree2_n12_3,COL,ktree2,12,92,683,legacy constructed QUBO count
+study_ktree2_n12_3,CH,ktree2,12,53,206,legacy constructed QUBO count
+study_ktree2_n12_3,CHL,ktree2,12,53,206,legacy constructed QUBO count
+study_ktree2_n12_4,CO,ktree2,12,90,617,legacy constructed QUBO count
+study_ktree2_n12_4,COL,ktree2,12,90,617,legacy constructed QUBO count
+study_ktree2_n12_4,CH,ktree2,12,49,134,legacy constructed QUBO count
+study_ktree2_n12_4,CHL,ktree2,12,49,134,legacy constructed QUBO count
+study_ktree2_n20_0,CO,ktree2,20,233,3233,legacy constructed QUBO count
+study_ktree2_n20_0,COL,ktree2,20,233,3233,legacy constructed QUBO count
+study_ktree2_n20_0,CH,ktree2,20,87,347,legacy constructed QUBO count
+study_ktree2_n20_0,CHL,ktree2,20,87,347,legacy constructed QUBO count
+study_ktree2_n20_1,CO,ktree2,20,240,3426,legacy constructed QUBO count
+study_ktree2_n20_1,COL,ktree2,20,240,3426,legacy constructed QUBO count
+study_ktree2_n20_1,CH,ktree2,20,101,561,legacy constructed QUBO count
+study_ktree2_n20_1,CHL,ktree2,20,101,561,legacy constructed QUBO count
+study_ktree2_n20_2,CO,ktree2,20,242,3356,legacy constructed QUBO count
+study_ktree2_n20_2,COL,ktree2,20,242,3356,legacy constructed QUBO count
+study_ktree2_n20_2,CH,ktree2,20,105,497,legacy constructed QUBO count
+study_ktree2_n20_2,CHL,ktree2,20,105,497,legacy constructed QUBO count
+study_ktree2_n20_3,CO,ktree2,20,238,3385,legacy constructed QUBO count
+study_ktree2_n20_3,COL,ktree2,20,238,3385,legacy constructed QUBO count
+study_ktree2_n20_3,CH,ktree2,20,97,514,legacy constructed QUBO count
+study_ktree2_n20_3,CHL,ktree2,20,97,514,legacy constructed QUBO count
+study_ktree2_n20_4,CO,ktree2,20,239,3340,legacy constructed QUBO count
+study_ktree2_n20_4,COL,ktree2,20,239,3340,legacy constructed QUBO count
+study_ktree2_n20_4,CH,ktree2,20,99,472,legacy constructed QUBO count
+study_ktree2_n20_4,CHL,ktree2,20,99,472,legacy constructed QUBO count
+study_ktree2_n32_0,CO,ktree2,32,572,13977,legacy constructed QUBO count
+study_ktree2_n32_0,COL,ktree2,32,572,13977,legacy constructed QUBO count
+study_ktree2_n32_0,CH,ktree2,32,153,540,legacy constructed QUBO count
+study_ktree2_n32_0,CHL,ktree2,32,153,540,legacy constructed QUBO count
+study_ktree2_n32_1,CO,ktree2,32,580,14384,legacy constructed QUBO count
+study_ktree2_n32_1,COL,ktree2,32,580,14384,legacy constructed QUBO count
+study_ktree2_n32_1,CH,ktree2,32,169,971,legacy constructed QUBO count
+study_ktree2_n32_1,CHL,ktree2,32,169,971,legacy constructed QUBO count
+study_ktree2_n32_2,CO,ktree2,32,567,13986,legacy constructed QUBO count
+study_ktree2_n32_2,COL,ktree2,32,567,13986,legacy constructed QUBO count
+study_ktree2_n32_2,CH,ktree2,32,143,534,legacy constructed QUBO count
+study_ktree2_n32_2,CHL,ktree2,32,143,534,legacy constructed QUBO count
+study_ktree2_n32_3,CO,ktree2,32,570,14106,legacy constructed QUBO count
+study_ktree2_n32_3,COL,ktree2,32,570,14106,legacy constructed QUBO count
+study_ktree2_n32_3,CH,ktree2,32,149,663,legacy constructed QUBO count
+study_ktree2_n32_3,CHL,ktree2,32,149,663,legacy constructed QUBO count
+study_ktree2_n32_4,CO,ktree2,32,583,14188,legacy constructed QUBO count
+study_ktree2_n32_4,COL,ktree2,32,583,14188,legacy constructed QUBO count
+study_ktree2_n32_4,CH,ktree2,32,175,784,legacy constructed QUBO count
+study_ktree2_n32_4,CHL,ktree2,32,175,784,legacy constructed QUBO count
+study_ktree2_n64_0,CO,ktree2,64,2194,121435,legacy constructed QUBO count
+study_ktree2_n64_0,COL,ktree2,64,2194,121435,legacy constructed QUBO count
+study_ktree2_n64_0,CH,ktree2,64,357,2464,legacy constructed QUBO count
+study_ktree2_n64_0,CHL,ktree2,64,357,2464,legacy constructed QUBO count
+study_ktree2_n64_1,CO,ktree2,64,2180,120911,legacy constructed QUBO count
+study_ktree2_n64_1,COL,ktree2,64,2180,120911,legacy constructed QUBO count
+study_ktree2_n64_1,CH,ktree2,64,329,1898,legacy constructed QUBO count
+study_ktree2_n64_1,CHL,ktree2,64,329,1898,legacy constructed QUBO count
+study_ktree2_n64_2,CO,ktree2,64,2195,121574,legacy constructed QUBO count
+study_ktree2_n64_2,COL,ktree2,64,2195,121574,legacy constructed QUBO count
+study_ktree2_n64_2,CH,ktree2,64,359,2606,legacy constructed QUBO count
+study_ktree2_n64_2,CHL,ktree2,64,359,2606,legacy constructed QUBO count
+study_ktree2_n64_3,CO,ktree2,64,2195,121664,legacy constructed QUBO count
+study_ktree2_n64_3,COL,ktree2,64,2195,121664,legacy constructed QUBO count
+study_ktree2_n64_3,CH,ktree2,64,359,2696,legacy constructed QUBO count
+study_ktree2_n64_3,CHL,ktree2,64,359,2696,legacy constructed QUBO count
+study_ktree2_n64_4,CO,ktree2,64,2192,120914,legacy constructed QUBO count
+study_ktree2_n64_4,COL,ktree2,64,2192,120914,legacy constructed QUBO count
+study_ktree2_n64_4,CH,ktree2,64,353,1937,legacy constructed QUBO count
+study_ktree2_n64_4,CHL,ktree2,64,353,1937,legacy constructed QUBO count
+study_complete_n12_0,CO,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_0,COL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_0,CH,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_0,CHL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_1,CO,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_1,COL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_1,CH,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_1,CHL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_2,CO,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_2,COL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_2,CH,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_2,CHL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_3,CO,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_3,COL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_3,CH,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_3,CHL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_4,CO,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_4,COL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_4,CH,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n12_4,CHL,complete,12,176,2062,legacy constructed QUBO count
+study_complete_n20_0,CO,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_0,COL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_0,CH,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_0,CHL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_1,CO,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_1,COL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_1,CH,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_1,CHL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_2,CO,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_2,COL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_2,CH,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_2,CHL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_3,CO,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_3,COL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_3,CH,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_3,CHL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_4,CO,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_4,COL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_4,CH,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n20_4,CHL,complete,20,532,11195,legacy constructed QUBO count
+study_complete_n32_0,CO,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_0,COL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_0,CH,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_0,CHL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_1,CO,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_1,COL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_1,CH,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_1,CHL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_2,CO,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_2,COL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_2,CH,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_2,CHL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_3,CO,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_3,COL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_3,CH,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_3,CHL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_4,CO,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_4,COL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_4,CH,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n32_4,CHL,complete,32,1426,49059,legacy constructed QUBO count
+study_complete_n64_0,CO,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_0,COL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_0,CH,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_0,CHL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_1,CO,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_1,COL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_1,CH,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_1,CHL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_2,CO,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_2,COL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_2,CH,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_2,CHL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_3,CO,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_3,COL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_3,CH,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_3,CHL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_4,CO,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_4,COL,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_4,CH,complete,64,5922,420858,legacy constructed QUBO count
+study_complete_n64_4,CHL,complete,64,5922,420858,legacy constructed QUBO count
+b01,CO,SteinLib B,50,1301,55922,legacy constructed QUBO count
+b01,COL,SteinLib B,50,1301,55922,legacy constructed QUBO count
+b01,CH,SteinLib B,50,207,788,legacy constructed QUBO count
+b01,CHL,SteinLib B,50,207,788,legacy constructed QUBO count
+b02,CO,SteinLib B,50,1299,55797,legacy constructed QUBO count
+b02,COL,SteinLib B,50,1299,55797,legacy constructed QUBO count
+b02,CH,SteinLib B,50,211,672,legacy constructed QUBO count
+b02,CHL,SteinLib B,50,211,672,legacy constructed QUBO count
+b03,CO,SteinLib B,50,1301,55726,legacy constructed QUBO count
+b03,COL,SteinLib B,50,1301,55726,legacy constructed QUBO count
+b03,CH,SteinLib B,50,216,640,legacy constructed QUBO count
+b03,CHL,SteinLib B,50,216,640,legacy constructed QUBO count
+b04,CO,SteinLib B,50,1372,56641,legacy constructed QUBO count
+b04,COL,SteinLib B,50,1372,56641,legacy constructed QUBO count
+b04,CH,SteinLib B,50,397,2764,legacy constructed QUBO count
+b04,CHL,SteinLib B,50,397,2764,legacy constructed QUBO count
+b05,CO,SteinLib B,50,1372,56565,legacy constructed QUBO count
+b05,COL,SteinLib B,50,1372,56565,legacy constructed QUBO count
+b05,CH,SteinLib B,50,401,2826,legacy constructed QUBO count
+b05,CHL,SteinLib B,50,401,2826,legacy constructed QUBO count
+b06,CO,SteinLib B,50,1373,56377,legacy constructed QUBO count
+b06,COL,SteinLib B,50,1373,56377,legacy constructed QUBO count
+b06,CH,SteinLib B,50,396,2413,legacy constructed QUBO count
+b06,CHL,SteinLib B,50,396,2413,legacy constructed QUBO count
+study_grid_narrow_n12_0,Chitty,grid_narrow,12,208,672,exact coefficient-support formula
+study_grid_narrow_n12_0,Lucas,grid_narrow,12,300,2174,exact coefficient-support formula
+study_grid_narrow_n12_1,Chitty,grid_narrow,12,208,672,exact coefficient-support formula
+study_grid_narrow_n12_1,Lucas,grid_narrow,12,300,2174,exact coefficient-support formula
+study_grid_narrow_n12_2,Chitty,grid_narrow,12,208,672,exact coefficient-support formula
+study_grid_narrow_n12_2,Lucas,grid_narrow,12,300,2174,exact coefficient-support formula
+study_grid_narrow_n12_3,Chitty,grid_narrow,12,208,672,exact coefficient-support formula
+study_grid_narrow_n12_3,Lucas,grid_narrow,12,300,2174,exact coefficient-support formula
+study_grid_narrow_n12_4,Chitty,grid_narrow,12,208,672,exact coefficient-support formula
+study_grid_narrow_n12_4,Lucas,grid_narrow,12,300,2174,exact coefficient-support formula
+study_grid_narrow_n20_0,Chitty,grid_narrow,20,588,2020,exact coefficient-support formula
+study_grid_narrow_n20_0,Lucas,grid_narrow,20,822,8964,exact coefficient-support formula
+study_grid_narrow_n20_1,Chitty,grid_narrow,20,588,2020,exact coefficient-support formula
+study_grid_narrow_n20_1,Lucas,grid_narrow,20,822,8964,exact coefficient-support formula
+study_grid_narrow_n20_2,Chitty,grid_narrow,20,588,2020,exact coefficient-support formula
+study_grid_narrow_n20_2,Lucas,grid_narrow,20,822,8964,exact coefficient-support formula
+study_grid_narrow_n20_3,Chitty,grid_narrow,20,588,2020,exact coefficient-support formula
+study_grid_narrow_n20_3,Lucas,grid_narrow,20,822,8964,exact coefficient-support formula
+study_grid_narrow_n20_4,Chitty,grid_narrow,20,588,2020,exact coefficient-support formula
+study_grid_narrow_n20_4,Lucas,grid_narrow,20,822,8964,exact coefficient-support formula
+study_grid_narrow_n32_0,Chitty,grid_narrow,32,1702,6066,exact coefficient-support formula
+study_grid_narrow_n32_0,Lucas,grid_narrow,32,2084,33862,exact coefficient-support formula
+study_grid_narrow_n32_1,Chitty,grid_narrow,32,1702,6066,exact coefficient-support formula
+study_grid_narrow_n32_1,Lucas,grid_narrow,32,2084,33862,exact coefficient-support formula
+study_grid_narrow_n32_2,Chitty,grid_narrow,32,1702,6066,exact coefficient-support formula
+study_grid_narrow_n32_2,Lucas,grid_narrow,32,2084,33862,exact coefficient-support formula
+study_grid_narrow_n32_3,Chitty,grid_narrow,32,1702,6066,exact coefficient-support formula
+study_grid_narrow_n32_3,Lucas,grid_narrow,32,2084,33862,exact coefficient-support formula
+study_grid_narrow_n32_4,Chitty,grid_narrow,32,1702,6066,exact coefficient-support formula
+study_grid_narrow_n32_4,Lucas,grid_narrow,32,2084,33862,exact coefficient-support formula
+study_grid_narrow_n64_0,Chitty,grid_narrow,64,6862,25092,exact coefficient-support formula
+study_grid_narrow_n64_0,Lucas,grid_narrow,64,8267,250733,exact coefficient-support formula
+study_grid_narrow_n64_1,Chitty,grid_narrow,64,6862,25092,exact coefficient-support formula
+study_grid_narrow_n64_1,Lucas,grid_narrow,64,8267,250733,exact coefficient-support formula
+study_grid_narrow_n64_2,Chitty,grid_narrow,64,6862,25092,exact coefficient-support formula
+study_grid_narrow_n64_2,Lucas,grid_narrow,64,8267,250733,exact coefficient-support formula
+study_grid_narrow_n64_3,Chitty,grid_narrow,64,6862,25092,exact coefficient-support formula
+study_grid_narrow_n64_3,Lucas,grid_narrow,64,8267,250733,exact coefficient-support formula
+study_grid_narrow_n64_4,Chitty,grid_narrow,64,6862,25092,exact coefficient-support formula
+study_grid_narrow_n64_4,Lucas,grid_narrow,64,8267,250733,exact coefficient-support formula
+study_regular3_n12_0,Chitty,regular3,12,234,810,exact coefficient-support formula
+study_regular3_n12_0,Lucas,regular3,12,326,2426,exact coefficient-support formula
+study_regular3_n12_1,Chitty,regular3,12,234,810,exact coefficient-support formula
+study_regular3_n12_1,Lucas,regular3,12,326,2426,exact coefficient-support formula
+study_regular3_n12_2,Chitty,regular3,12,234,810,exact coefficient-support formula
+study_regular3_n12_2,Lucas,regular3,12,326,2426,exact coefficient-support formula
+study_regular3_n12_3,Chitty,regular3,12,234,810,exact coefficient-support formula
+study_regular3_n12_3,Lucas,regular3,12,326,2426,exact coefficient-support formula
+study_regular3_n12_4,Chitty,regular3,12,234,810,exact coefficient-support formula
+study_regular3_n12_4,Lucas,regular3,12,326,2426,exact coefficient-support formula
+study_regular3_n20_0,Chitty,regular3,20,630,2250,exact coefficient-support formula
+study_regular3_n20_0,Lucas,regular3,20,864,9544,exact coefficient-support formula
+study_regular3_n20_1,Chitty,regular3,20,630,2250,exact coefficient-support formula
+study_regular3_n20_1,Lucas,regular3,20,864,9544,exact coefficient-support formula
+study_regular3_n20_2,Chitty,regular3,20,630,2250,exact coefficient-support formula
+study_regular3_n20_2,Lucas,regular3,20,864,9544,exact coefficient-support formula
+study_regular3_n20_3,Chitty,regular3,20,630,2250,exact coefficient-support formula
+study_regular3_n20_3,Lucas,regular3,20,864,9544,exact coefficient-support formula
+study_regular3_n20_4,Chitty,regular3,20,630,2250,exact coefficient-support formula
+study_regular3_n20_4,Lucas,regular3,20,864,9544,exact coefficient-support formula
+study_regular3_n32_0,Chitty,regular3,32,1776,6480,exact coefficient-support formula
+study_regular3_n32_0,Lucas,regular3,32,2150,35174,exact coefficient-support formula
+study_regular3_n32_1,Chitty,regular3,32,1776,6480,exact coefficient-support formula
+study_regular3_n32_1,Lucas,regular3,32,2150,35174,exact coefficient-support formula
+study_regular3_n32_2,Chitty,regular3,32,1776,6480,exact coefficient-support formula
+study_regular3_n32_2,Lucas,regular3,32,2150,35174,exact coefficient-support formula
+study_regular3_n32_3,Chitty,regular3,32,1776,6480,exact coefficient-support formula
+study_regular3_n32_3,Lucas,regular3,32,2150,35174,exact coefficient-support formula
+study_regular3_n32_4,Chitty,regular3,32,1776,6480,exact coefficient-support formula
+study_regular3_n32_4,Lucas,regular3,32,2150,35174,exact coefficient-support formula
+study_regular3_n64_0,Chitty,regular3,64,7008,25920,exact coefficient-support formula
+study_regular3_n64_0,Lucas,regular3,64,8397,255405,exact coefficient-support formula
+study_regular3_n64_1,Chitty,regular3,64,7008,25920,exact coefficient-support formula
+study_regular3_n64_1,Lucas,regular3,64,8397,255405,exact coefficient-support formula
+study_regular3_n64_2,Chitty,regular3,64,7008,25920,exact coefficient-support formula
+study_regular3_n64_2,Lucas,regular3,64,8397,255405,exact coefficient-support formula
+study_regular3_n64_3,Chitty,regular3,64,7008,25920,exact coefficient-support formula
+study_regular3_n64_3,Lucas,regular3,64,8397,255405,exact coefficient-support formula
+study_regular3_n64_4,Chitty,regular3,64,7008,25920,exact coefficient-support formula
+study_regular3_n64_4,Lucas,regular3,64,8397,255405,exact coefficient-support formula
+study_er60_n12_0,Chitty,er60,12,494,3354,exact coefficient-support formula
+study_er60_n12_0,Lucas,er60,12,586,5528,exact coefficient-support formula
+study_er60_n12_1,Chitty,er60,12,468,3096,exact coefficient-support formula
+study_er60_n12_1,Lucas,er60,12,560,5216,exact coefficient-support formula
+study_er60_n12_2,Chitty,er60,12,481,3189,exact coefficient-support formula
+study_er60_n12_2,Lucas,er60,12,573,5354,exact coefficient-support formula
+study_er60_n12_3,Chitty,er60,12,585,4629,exact coefficient-support formula
+study_er60_n12_3,Lucas,er60,12,677,6806,exact coefficient-support formula
+study_er60_n12_4,Chitty,er60,12,520,3744,exact coefficient-support formula
+study_er60_n12_4,Lucas,er60,12,612,5906,exact coefficient-support formula
+study_er60_n20_0,Chitty,er60,20,2499,30925,exact coefficient-support formula
+study_er60_n20_0,Lucas,er60,20,2733,44574,exact coefficient-support formula
+study_er60_n20_1,Chitty,er60,20,2184,24020,exact coefficient-support formula
+study_er60_n20_1,Lucas,er60,20,2418,37634,exact coefficient-support formula
+study_er60_n20_2,Chitty,er60,20,2205,24255,exact coefficient-support formula
+study_er60_n20_2,Lucas,er60,20,2439,37984,exact coefficient-support formula
+study_er60_n20_3,Chitty,er60,20,2520,31540,exact coefficient-support formula
+study_er60_n20_3,Lucas,er60,20,2754,45114,exact coefficient-support formula
+study_er60_n20_4,Chitty,er60,20,2058,21210,exact coefficient-support formula
+study_er60_n20_4,Lucas,er60,20,2292,34834,exact coefficient-support formula
+study_er60_n32_0,Chitty,er60,32,11174,217566,exact coefficient-support formula
+study_er60_n32_0,Lucas,er60,32,10532,272246,exact coefficient-support formula
+study_er60_n32_1,Chitty,er60,32,11581,233991,exact coefficient-support formula
+study_er60_n32_1,Lucas,er60,32,10895,285750,exact coefficient-support formula
+study_er60_n32_2,Chitty,er60,32,11026,212166,exact coefficient-support formula
+study_er60_n32_2,Lucas,er60,32,10400,267590,exact coefficient-support formula
+study_er60_n32_3,Chitty,er60,32,10952,208476,exact coefficient-support formula
+study_er60_n32_3,Lucas,er60,32,10334,264822,exact coefficient-support formula
+study_er60_n32_4,Chitty,er60,32,11211,219249,exact coefficient-support formula
+study_er60_n32_4,Lucas,er60,32,10565,273558,exact coefficient-support formula
+study_er60_n64_0,Chitty,er60,64,90520,3560040,exact coefficient-support formula
+study_er60_n64_0,Lucas,er60,64,82757,4288013,exact coefficient-support formula
+study_er60_n64_1,Chitty,er60,64,89133,3445254,exact coefficient-support formula
+study_er60_n64_1,Lucas,er60,64,81522,4196109,exact coefficient-support formula
+study_er60_n64_2,Chitty,er60,64,90082,3523212,exact coefficient-support formula
+study_er60_n64_2,Lucas,er60,64,82367,4258733,exact coefficient-support formula
+study_er60_n64_3,Chitty,er60,64,88038,3376044,exact coefficient-support formula
+study_er60_n64_3,Lucas,er60,64,80547,4133069,exact coefficient-support formula
+study_er60_n64_4,Chitty,er60,64,88403,3397914,exact coefficient-support formula
+study_er60_n64_4,Lucas,er60,64,80872,4153549,exact coefficient-support formula
+study_ktree2_n12_0,Chitty,ktree2,12,273,1377,exact coefficient-support formula
+study_ktree2_n12_0,Lucas,ktree2,12,365,2984,exact coefficient-support formula
+study_ktree2_n12_1,Chitty,ktree2,12,273,1377,exact coefficient-support formula
+study_ktree2_n12_1,Lucas,ktree2,12,365,2984,exact coefficient-support formula
+study_ktree2_n12_2,Chitty,ktree2,12,273,1281,exact coefficient-support formula
+study_ktree2_n12_2,Lucas,ktree2,12,365,2936,exact coefficient-support formula
+study_ktree2_n12_3,Chitty,ktree2,12,273,1233,exact coefficient-support formula
+study_ktree2_n12_3,Lucas,ktree2,12,365,2912,exact coefficient-support formula
+study_ktree2_n12_4,Chitty,ktree2,12,273,1341,exact coefficient-support formula
+study_ktree2_n12_4,Lucas,ktree2,12,365,2966,exact coefficient-support formula
+study_ktree2_n20_0,Chitty,ktree2,20,777,4575,exact coefficient-support formula
+study_ktree2_n20_0,Lucas,ktree2,20,1011,12334,exact coefficient-support formula
+study_ktree2_n20_1,Chitty,ktree2,20,777,4515,exact coefficient-support formula
+study_ktree2_n20_1,Lucas,ktree2,20,1011,12304,exact coefficient-support formula
+study_ktree2_n20_2,Chitty,ktree2,20,777,3975,exact coefficient-support formula
+study_ktree2_n20_2,Lucas,ktree2,20,1011,12034,exact coefficient-support formula
+study_ktree2_n20_3,Chitty,ktree2,20,777,4655,exact coefficient-support formula
+study_ktree2_n20_3,Lucas,ktree2,20,1011,12374,exact coefficient-support formula
+study_ktree2_n20_4,Chitty,ktree2,20,777,4595,exact coefficient-support formula
+study_ktree2_n20_4,Lucas,ktree2,20,1011,12344,exact coefficient-support formula
+study_ktree2_n32_0,Chitty,ktree2,32,2257,15291,exact coefficient-support formula
+study_ktree2_n32_0,Lucas,ktree2,32,2579,46422,exact coefficient-support formula
+study_ktree2_n32_1,Chitty,ktree2,32,2257,14463,exact coefficient-support formula
+study_ktree2_n32_1,Lucas,ktree2,32,2579,46054,exact coefficient-support formula
+study_ktree2_n32_2,Chitty,ktree2,32,2257,16551,exact coefficient-support formula
+study_ktree2_n32_2,Lucas,ktree2,32,2579,46982,exact coefficient-support formula
+study_ktree2_n32_3,Chitty,ktree2,32,2257,15975,exact coefficient-support formula
+study_ktree2_n32_3,Lucas,ktree2,32,2579,46726,exact coefficient-support formula
+study_ktree2_n32_4,Chitty,ktree2,32,2257,16695,exact coefficient-support formula
+study_ktree2_n32_4,Lucas,ktree2,32,2579,47046,exact coefficient-support formula
+study_ktree2_n64_0,Chitty,ktree2,64,9125,70398,exact coefficient-support formula
+study_ktree2_n64_0,Lucas,ktree2,64,10282,337581,exact coefficient-support formula
+study_ktree2_n64_1,Chitty,ktree2,64,9125,80478,exact coefficient-support formula
+study_ktree2_n64_1,Lucas,ktree2,64,10282,342061,exact coefficient-support formula
+study_ktree2_n64_2,Chitty,ktree2,64,9125,72558,exact coefficient-support formula
+study_ktree2_n64_2,Lucas,ktree2,64,10282,338541,exact coefficient-support formula
+study_ktree2_n64_3,Chitty,ktree2,64,9125,76014,exact coefficient-support formula
+study_ktree2_n64_3,Lucas,ktree2,64,10282,340077,exact coefficient-support formula
+study_ktree2_n64_4,Chitty,ktree2,64,9125,69966,exact coefficient-support formula
+study_ktree2_n64_4,Lucas,ktree2,64,10282,337389,exact coefficient-support formula
+study_complete_n12_0,Chitty,complete,12,858,9306,exact coefficient-support formula
+study_complete_n12_0,Lucas,complete,12,950,11066,exact coefficient-support formula
+study_complete_n12_1,Chitty,complete,12,858,9306,exact coefficient-support formula
+study_complete_n12_1,Lucas,complete,12,950,11066,exact coefficient-support formula
+study_complete_n12_2,Chitty,complete,12,858,9306,exact coefficient-support formula
+study_complete_n12_2,Lucas,complete,12,950,11066,exact coefficient-support formula
+study_complete_n12_3,Chitty,complete,12,858,9306,exact coefficient-support formula
+study_complete_n12_3,Lucas,complete,12,950,11066,exact coefficient-support formula
+study_complete_n12_4,Chitty,complete,12,858,9306,exact coefficient-support formula
+study_complete_n12_4,Lucas,complete,12,950,11066,exact coefficient-support formula
+study_complete_n20_0,Chitty,complete,20,3990,75050,exact coefficient-support formula
+study_complete_n20_0,Lucas,complete,20,4224,83144,exact coefficient-support formula
+study_complete_n20_1,Chitty,complete,20,3990,75050,exact coefficient-support formula
+study_complete_n20_1,Lucas,complete,20,4224,83144,exact coefficient-support formula
+study_complete_n20_2,Chitty,complete,20,3990,75050,exact coefficient-support formula
+study_complete_n20_2,Lucas,complete,20,4224,83144,exact coefficient-support formula
+study_complete_n20_3,Chitty,complete,20,3990,75050,exact coefficient-support formula
+study_complete_n20_3,Lucas,complete,20,4224,83144,exact coefficient-support formula
+study_complete_n20_4,Chitty,complete,20,3990,75050,exact coefficient-support formula
+study_complete_n20_4,Lucas,complete,20,4224,83144,exact coefficient-support formula
+study_complete_n32_0,Chitty,complete,32,18352,566928,exact coefficient-support formula
+study_complete_n32_0,Lucas,complete,32,16934,536934,exact coefficient-support formula
+study_complete_n32_1,Chitty,complete,32,18352,566928,exact coefficient-support formula
+study_complete_n32_1,Lucas,complete,32,16934,536934,exact coefficient-support formula
+study_complete_n32_2,Chitty,complete,32,18352,566928,exact coefficient-support formula
+study_complete_n32_2,Lucas,complete,32,16934,536934,exact coefficient-support formula
+study_complete_n32_3,Chitty,complete,32,18352,566928,exact coefficient-support formula
+study_complete_n32_3,Lucas,complete,32,16934,536934,exact coefficient-support formula
+study_complete_n32_4,Chitty,complete,32,18352,566928,exact coefficient-support formula
+study_complete_n32_4,Lucas,complete,32,16934,536934,exact coefficient-support formula
+study_complete_n64_0,Chitty,complete,64,147168,9253440,exact coefficient-support formula
+study_complete_n64_0,Lucas,complete,64,133197,8488365,exact coefficient-support formula
+study_complete_n64_1,Chitty,complete,64,147168,9253440,exact coefficient-support formula
+study_complete_n64_1,Lucas,complete,64,133197,8488365,exact coefficient-support formula
+study_complete_n64_2,Chitty,complete,64,147168,9253440,exact coefficient-support formula
+study_complete_n64_2,Lucas,complete,64,133197,8488365,exact coefficient-support formula
+study_complete_n64_3,Chitty,complete,64,147168,9253440,exact coefficient-support formula
+study_complete_n64_3,Lucas,complete,64,133197,8488365,exact coefficient-support formula
+study_complete_n64_4,Chitty,complete,64,147168,9253440,exact coefficient-support formula
+study_complete_n64_4,Lucas,complete,64,133197,8488365,exact coefficient-support formula
+b01,Chitty,SteinLib B,50,2079,9064,exact coefficient-support formula
+b01,Lucas,SteinLib B,50,4554,109491,exact coefficient-support formula
+b02,Chitty,SteinLib B,50,3087,12396,exact coefficient-support formula
+b02,Lucas,SteinLib B,50,4550,108762,exact coefficient-support formula
+b03,Chitty,SteinLib B,50,6111,25560,exact coefficient-support formula
+b03,Lucas,SteinLib B,50,4538,108650,exact coefficient-support formula
+b04,Chitty,SteinLib B,50,3300,18304,exact coefficient-support formula
+b04,Lucas,SteinLib B,50,6441,165966,exact coefficient-support formula
+b05,Chitty,SteinLib B,50,4900,27312,exact coefficient-support formula
+b05,Lucas,SteinLib B,50,6437,165787,exact coefficient-support formula
+b06,Chitty,SteinLib B,50,9700,52800,exact coefficient-support formula
+b06,Lucas,SteinLib B,50,6425,165000,exact coefficient-support formula

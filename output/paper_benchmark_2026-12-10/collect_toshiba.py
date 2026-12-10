@@ -8,6 +8,10 @@ root = here.parents[1]
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 output = here / f"toshiba_results_{stamp}.tar.gz"
 files = [here / "protocol.json"]
+if (here / "plan.json").exists():
+    files.append(here / "plan.json")
+if (here / "setup_weight_conflicts.json").exists():
+    files.append(here / "setup_weight_conflicts.json")
 files += list((here / "weights").glob("*.json"))
 for directory in ("runs", "models", "errors"):
     files += list((here / "toshiba" / directory).glob("*.json"))

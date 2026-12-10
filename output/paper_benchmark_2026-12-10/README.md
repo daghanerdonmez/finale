@@ -1,8 +1,15 @@
 # Paper benchmark extension — 3 repeats
 
-106 existing instances, verified reference optima, six models: CO, COL, CH, CHL,
-Chitty, Lucas. Each solver has 3,816 run slots. Existing compatible runs are
+51 solver instances, verified reference optima, six models: CO, COL, CH, CHL,
+Chitty, Lucas. Each solver has 1,836 run slots. Existing compatible runs are
 imported with provenance; no sampling is performed by `prepare` or `status`.
+
+The solver panel is exactly 5 instances of each grid / 3-regular / dense ER
+family at n=12,20,32 (45 instances), plus SteinLib b01-b06 (6 instances).
+The n=64, 2-tree and complete-graph solver runs are excluded from this plan and
+solver summaries. Any previously completed excluded runs remain untouched on
+disk. All six models are included by default; no `--models` filter is needed.
+The separate size study retains all 106 instances and all six models.
 
 ## Ubuntu desktop (GitHub checkout)
 
@@ -49,6 +56,10 @@ The archive is a starting snapshot. Results produced later on either computer
 remain local until explicitly transferred. After the Toshiba run, retain the
 whole `output/paper_benchmark_2026-12-10/toshiba/` directory and any new `weights/`
 files so they can be merged back with the OpenJij results.
+The 51 panel's Chitty coefficients are prepared in the snapshot. If an existing
+Ubuntu calibration differs, setup preserves it and records the difference in
+`setup_weight_conflicts.json`; saved runs are never silently relabeled as using
+different coefficients. Retain that report with the result bundle.
 
 ## Run from a separate Terminal
 
@@ -117,8 +128,11 @@ caffeinate -i .venv/bin/python -u benchmark.py openjij --limit 6
 - Each instance/model/budget uses three repeats, represented as r0-r2 internally
   and r1-r3 in progress messages. Legacy Toshiba r1-r3 is mapped accordingly.
 - OpenJij: 864 original ordering runs + 108 matched Chitty timed runs imported;
-  **972 saved, 2,844 missing** at preparation.
-- Toshiba: **864 saved, 2,952 missing** at preparation.
+  **972 legacy saved, 864 pending before additional new results** in the 51 panel.
+- Toshiba: **864 legacy saved, 972 pending before additional new results**.
+- More recent compatible runs are also preserved: use `status` for actual counts
+  on each computer. The new seed snapshot includes 30 additional in-panel
+  OpenJij runs (1,002 saved, 834 pending); Ubuntu may have additional local jobs.
 - Legacy source hashes, package versions, optimum costs, repeat/budget metadata,
   and Chitty seeds/weights are checked on import. Original raw results remain
   unchanged. The differently seeded ten-repeat exploratory Chitty study and
@@ -160,8 +174,13 @@ matched comparison contains aggregate results, with no raw assignments.
   encoding for decoding new raw results.
 - `<solver>/summary.csv`, `<solver>/status.json`: refreshed every 25 new runs,
   on exit, or by `status`.
-- `sizes/`, `model_sizes.csv`: old four-model sizes plus new model sizes as models
-  are built. All 636 instance/model combinations will be present after completion.
+- `sizes/`, `model_sizes.csv`: old four-model sizes plus counts as models are built.
+- `model_sizes_full.csv`: complete 106-instance x six-model size study, 636 rows.
+  `size_study.py` uses exact coefficient-support counts for Chitty/Lucas, checked
+  against all 102 independently audited constructed QUBOs in the solver panel.
+- `FORMULATION_AUDIT.md`, `formulation_audit.json`, `audit_formulations.py`:
+  paper-equation crosscheck, all 306 coefficient comparisons and optimum tree
+  witnesses, and exhaustive tiny-state checks.
 - `<solver>/errors/`: transport, validation or build errors; these do not count as
   completed runs. A cloud error stops submission; inspect it and rerun to resume.
 - `validation.json`: local exact checks, seeded compatibility, tiny sampler
