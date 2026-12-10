@@ -332,10 +332,9 @@ def sample_toshiba(client, problem, model, bqm, exported, seconds, optimum):
         assert energy >= obj-1e-5 and (not valid or cost >= optimum)
         returned.append(dict(bits=np.packbits(bits, bitorder="big").tobytes().hex(), valid=bool(valid),
                              cost=cost, energy=energy, objective=obj, zero_penalty=abs(energy-obj)<1e-5))
-    if not returned:
-        raise RuntimeError("Toshiba returned no candidates; job was not recorded as complete")
     best = min((r["cost"] for r in returned if r["valid"]), default=None)
     return dict(returned=returned, best_cost=best, found_feasible=best is not None, found_optimum=best == optimum,
+                no_candidates=not returned,
                 gap_percent=100*(best-optimum)/optimum if best is not None else None,
                 elapsed_seconds=elapsed, solver_seconds=result.execution_time.total_seconds(),
                 job_id=result.client_result.id, status=result.client_result.message,
@@ -373,8 +372,22 @@ def prepare():
 
 def execute(solver, limit=None, selected_cases=None):
     data = cases()
-    if read(HERE / "protocol.json") != json.loads(json.dumps(protocol())):
-        raise RuntimeError("Protocol mismatch; no jobs submitted")
+    saved_protocol = read(HERE / "protocol.json")
+    current_protocol = json.loads(json.dumps(protocol()))
+    if saved_protocol != current_protocol:
+        migrations = HERE / "protocol_migrations.json"
+        allowed = read(migrations) if migrations.exists() else []
+        candidate = json.loads(json.dumps(saved_protocol))
+        key = str(Path(__file__).resolve().relative_to(ROOT))
+        old_hash = candidate["source_hashes"].get(key)
+        new_hash = current_protocol["source_hashes"].get(key)
+        if any(m["from"] == old_hash and m["to"] == new_hash for m in allowed):
+            candidate["source_hashes"][key] = new_hash
+        if candidate != current_protocol:
+            raise RuntimeError("Protocol mismatch; no jobs submitted")
+        save(HERE / "protocol_before_empty_result_fix.json", saved_protocol)
+        save(HERE / "protocol.json", current_protocol)
+        print("Applied compatible empty-result handling fix; saved runs preserved.", flush=True)
     lock_path = HERE / solver / ".lock"
     lock_path.parent.mkdir(exist_ok=True)
     with lock_path.open("a") as lock:

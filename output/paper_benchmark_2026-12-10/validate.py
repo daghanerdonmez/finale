@@ -81,6 +81,11 @@ def main():
         assert decoded["found_optimum"]
         checks.append(dict(test="Lucas optimal witness, OpenJij energy and Toshiba dry export/mock response",
                            instance=case_id, variables=model.num_variables, couplings=model.num_interactions))
+    with patch.object(amplify, "solve", return_value=FakeResult([])):
+        empty = b.sample_toshiba(client, None, "Chitty", None, ([], None, None), 1, 5)
+    assert empty["no_candidates"] and not empty["found_feasible"] and not empty["found_optimum"]
+    assert empty["best_cost"] is None and empty["gap_percent"] is None
+    checks.append(dict(test="empty Toshiba response counts as unsuccessful completed run", passed=True))
     # Ensure the memory-conscious preparation preserves old sampling exactly.
     case = data["study_grid_narrow_n20_0"][0]
     for name in b.MODELS[:4]:
