@@ -1,0 +1,1424 @@
+%\documentclass[sigconf]{acmart}
+%\documentclass[journal]{IEEEtran}
+\documentclass{article}
+\usepackage[a4paper, left=2cm, right=2cm]{geometry}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs,url}
+
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+
+\definecolor{orange}{rgb}{1,0.5,0}
+\newcommand{\dec}[1]{\textcolor{orange}{#1}}
+
+\title{A Chordal-Ordering QUBO for the Steiner Tree Problem}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+We present an exact quadratic unconstrained binary optimization (QUBO) formulation for the Steiner 
+Tree Problem that reduces the ordering overhead of Fowler's complete-order formulation. Instead of 
+introducing ordering variables for every pair of nonroot vertices, we define them only on the edges 
+of a chordal completion of the original graph. By penalizing directed triangles in this completion, 
+we enforce acyclicity while preserving the set of feasible Steiner trees. For an elimination order of 
+width $w$, the formulation requires $\mathcal{O}(nw)$ ordering variables and $\mathcal{O}(nw^2)$ 
+triangle penalties, compared with $\mathcal{O}(n^2)$ and $\mathcal{O}(n^3)$ in the complete-order 
+formulation. We also introduce a degree-dependent coefficient for the nonterminal penalty that preserves 
+exactness. We evaluate four formulations using OpenJij simulated annealing and Toshiba SQBM+ simulated 
+bifurcation on synthetic graphs and SteinLib benchmark instances. The chordal formulations substantially 
+reduce QUBO size on graphs with low elimination width and generally find feasible and high-quality 
+solutions more often than their complete-order counterparts. The local nonterminal coefficient has a 
+less consistent effect on solver performance. These results suggest that chordal ordering can reduce 
+the computational overhead of QUBO-based Steiner tree optimization without sacrificing exactness.
+\end{abstract}
+
+
+
+\section{Introduction}
+
+The Steiner Tree Problem (STP) is a classical problem in graph optimization. Given an undirected
+graph with edge costs and a set of required vertices, called terminals, the objective is to find a
+minimum-cost tree that connects all terminals. The tree may also include additional vertices, called
+Steiner vertices, if doing so reduces its total cost. The problem appears in network design
+applications, such as communication and transportation networks, and is known to be NP-hard
+\cite{hwang1992,karp1972}.
+
+Quadratic Unconstrained Binary Optimization (QUBO) provides a way to express combinatorial
+optimization problems using a quadratic function of binary variables. Since a QUBO has no explicit
+constraints, the requirements of the original problem must be incorporated into the objective
+function through penalty terms. This allows the resulting formulation to be used with
+general-purpose optimization methods, including simulated annealing and quantum annealing
+\cite{glover2019,lucas2014}. However, the number of binary variables and the interactions between
+them can have a significant effect on the difficulty of solving the resulting QUBO.
+
+One of the main challenges in constructing a QUBO for the Steiner Tree Problem is ensuring that the
+selected edges form a tree. Some of the requirements can be expressed locally. For example, if we
+choose one terminal as a root and direct the selected edges away from it, we can require every other
+selected vertex to have exactly one parent. However, these conditions alone do not guarantee a tree:
+the selected edges may still contain directed cycles that are disconnected from the root. We
+therefore need a way to prevent cycles.
+
+Fowler \cite{fowler2017} addresses this problem by introducing an ordering of the vertices. Each
+selected edge is required to point from an earlier vertex to a later one. Since a directed cycle
+cannot follow a consistent ordering, this guarantees that the selected edges are acyclic. To
+represent this ordering, Fowler introduces a binary variable for every pair of nonroot vertices and
+uses penalty terms to ensure that these pairwise comparisons are consistent. Although this approach
+gives an exact formulation, it requires $\mathcal{O}(n^2)$ ordering variables and $\mathcal{O}(n^3)$
+ordering interactions, where $n$ is the number of vertices. This can make the resulting QUBO
+unnecessarily large.
+
+The key observation of this work is that we do not need to compare every pair of vertices to prevent
+cycles. We only need enough comparisons to ensure that any directed cycle can be detected. In
+Fowler's formulation, cycles are prevented by penalizing directed triangles in a complete ordering
+graph. We show that Fowler's complete ordering graph can be replaced by a chordal completion of the 
+original graph after removing a chosen root, reducing the number of ordering variables and penalties 
+while preserving exactness. We develop this idea step by step in the following sections, starting 
+with Fowler's original formulation before introducing the chordal construction and proving its 
+correctness.
+
+
+This modification preserves the exactness of Fowler's formulation while potentially reducing its size
+considerably. If the chordal completion is constructed using an elimination order of width $w$, the 
+ordering part requires only $\mathcal{O}(nw)$ variables and $\mathcal{O}(nw^2)$ triangle interactions. 
+For graphs with small elimination width, this is substantially smaller than the complete-order 
+formulation. In the worst case, the chordal completion may become complete, reducing our formulation to 
+Fowler's original model. We also introduce a separate modification to Fowler's nonterminal penalty, 
+replacing its graph-wide coefficient with one determined by the local degree of each vertex.
+
+We prove that the proposed formulation represents the same feasible Steiner trees as the original 
+formulation. We then evaluate the formulations on synthetic graphs and SteinLib benchmark instances
+using OpenJij simulated annealing and Toshiba SQBM+ simulated bifurcation. The results show substantial 
+reductions in QUBO size and improved solution quality on many of the tested instances, particularly for 
+graphs with low elimination width. The local nonterminal coefficient preserves exactness but has a 
+less consistent effect on solver performance.
+
+
+
+
+\section{Related Work}
+\label{sec:related-work}
+
+Several QUBO formulations have been developed for the Steiner Tree Problem. Lucas~\cite{lucas2014} proposed 
+a depth-based formulation in which binary variables represent the depths of vertices and the positions of 
+selected edges in a rooted tree. Fowler~\cite{fowler2017} introduced an alternative approach based on 
+pairwise vertex ordering, which we describe in detail in Section~\ref{sec:complete-order}. Rather than 
+assigning depths to vertices, Fowler enforces acyclicity through ordering variables and penalties on 
+directed triangles. Other work has considered related problems, including the bounded-depth Steiner Tree 
+Problem studied by Liu and Dinneen~\cite{liu2019}.
+
+More recently, Chitty et al.~\cite{chitty2026} developed a QUBO formulation based on multicommodity flow. 
+Their approach introduces a binary variable for each undirected edge and separate directed flow variables 
+for connecting the root to each remaining terminal. Additional binary variables are used to enforce the 
+flow constraints. For a graph with $m$ edges and $t$ terminals, their formulation requires $m(4t-3)$ binary 
+variables. Unlike ordering-based formulations, the flow constraints enforce connectivity without explicitly 
+requiring the selected edges to form a tree. Thus, zero-penalty assignments may contain cycles or additional 
+edges, although an optimal solution is a Steiner tree when all edge costs are strictly positive.
+
+Our formulation builds on Fowler's ordering-based approach but reduces the number of ordering variables 
+and triangle penalties by using a chordal completion of the original graph. Unlike the complete-order 
+formulation, its size depends on the structure of the graph, and unlike the multicommodity-flow formulation, 
+its variable count does not explicitly grow with the number of terminals. Furthermore, every zero-penalty 
+assignment directly represents a feasible Steiner tree. We establish the exactness and size bounds of this 
+construction in Sections~\ref{sec:exactness} and~\ref{sec:model-size}, respectively, and evaluate its 
+performance against existing formulations in Section~\ref{sec:experimental-results}.
+
+
+\section{Problem Formulation and Background}
+
+\subsection{The Steiner Tree Problem}
+\label{subsec:steiner-problem}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{figure1deneme1.pdf}
+\caption{Illustration of the Steiner Tree Problem (STP).
+\textbf{(a)} An STP instance with weighted edges and terminals shown in purple.
+\textbf{(b)} A feasible but nonoptimal solution to the instance in (a), with a total cost of 28.
+\textbf{(c)} An optimal solution to the same instance, with a total cost of 16.
+\textbf{(d)} The optimal solution in (c) represented as a rooted directed tree, where one terminal (blue)
+ is chosen as the root and all edges are directed away from it.}
+    \label{fig:steiner-example}
+\end{figure}
+
+
+Consider an undirected graph $G=(V,E)$, where $V$ is the set of vertices and $E$ is the set of
+edges. Each edge $\{u,v\}\in E$ has a nonnegative cost $c_{uv}$, and a subset $T\subseteq V$
+contains the vertices that must be connected, called \emph{terminals}. The remaining vertices
+$V\setminus T$ are called \emph{nonterminals}. An example of a Steiner Tree Problem instance
+is shown in Fig.~\ref{fig:steiner-example}(a).
+
+A feasible solution to the Steiner Tree Problem is a tree $S=(V_S,E_S)$ such that $T\subseteq
+V_S\subseteq V$ and $E_S\subseteq E$. An optimal solution is a feasible tree that minimizes the
+total cost of its edges:
+\begin{equation}
+    \min_{S} \sum_{\{u,v\}\in E_S} c_{uv}.
+    \label{eq:steiner-objective}
+\end{equation}
+Figures~\ref{fig:steiner-example}(b) and (c) illustrate a feasible but nonoptimal solution and
+an optimal solution, respectively, to the instance in Fig.~\ref{fig:steiner-example}(a).
+
+Although every terminal must belong to the solution, not every nonterminal needs to be included. A
+nonterminal may be used if it helps connect the terminals at a lower cost.
+
+For the QUBO formulation, it is convenient to represent a solution as a directed tree. To do this,
+we choose an arbitrary terminal $r\in T$ as the root and direct every selected edge away from $r$,
+as illustrated in Fig.~\ref{fig:steiner-example}(d). This does not change the original problem:
+every undirected tree has a unique orientation in which all edges point away from a chosen root.
+In this representation, every vertex other than the root has exactly one incoming edge, which
+connects it to its \emph{parent}. A vertex may have any number of outgoing edges, which connect it
+to its \emph{children}. The root has no parent.
+This representation will be useful because it allows us to express some of the tree requirements
+through local conditions on individual vertices. However, as we will see, these conditions alone are
+not sufficient to guarantee that the selected edges form a tree.
+
+
+\subsection{Quadratic Unconstrained Binary Optimization}
+
+Quadratic Unconstrained Binary Optimization (QUBO) is a framework for expressing optimization
+problems as quadratic functions of binary variables. A QUBO takes the form
+\begin{equation}
+    \min_{z\in\{0,1\}^N} H(z)
+    =
+    \sum_i h_i z_i
+    +
+    \sum_{i<j} J_{ij}z_i z_j,
+    \label{eq:qubo}
+\end{equation}
+where $z_i$ are binary decision variables, $h_i$ are linear coefficients, and $J_{ij}$ are quadratic
+coefficients describing interactions between pairs of variables.
+
+Unlike a constrained optimization problem, a QUBO has no explicit constraints. Instead, constraints
+are incorporated into the objective function through penalty terms. The general idea is to assign an
+additional cost to variable assignments that violate the requirements of the original problem.
+
+For example, suppose we have three binary variables $z_1,z_2,z_3$ and require exactly one of them to
+equal one. We can express this requirement using the penalty
+\begin{equation}
+    F(z) = (z_1+z_2+z_3-1)^2.
+    \label{eq:qubo-example}
+\end{equation}
+This penalty is zero when exactly one variable is one and positive otherwise. Expanding the square
+produces a quadratic expression, which can be written in the standard QUBO form using the identity
+$z_i^2=z_i$ for binary variables.
+
+More generally, we construct a QUBO by combining the original objective with penalties for the
+constraints:
+\begin{equation}
+    H(z) = H_{\mathrm{cost}}(z) + P F(z),
+    \label{eq:qubo-penalty}
+\end{equation}
+where $H_{\mathrm{cost}}$ represents the quantity we want to minimize, $F(z)$ is the total
+constraint penalty, and $P>0$ determines its weight.
+Ideally, the penalty is zero for every valid assignment and positive for every invalid assignment.
+If $P$ is chosen sufficiently large, violating a constraint cannot be compensated for by reducing
+the original cost. Consequently, minimizing the QUBO gives an optimal solution to the constrained
+problem.
+
+The challenge is therefore to express the requirements of the original problem using only linear and
+quadratic terms. For the Steiner Tree Problem, the most difficult requirement is ensuring that the
+selected edges do not form cycles.
+
+\section{The Complete-Order Formulation}
+\label{sec:complete-order}
+
+We now describe Fowler's ordering-based QUBO formulation for the Steiner Tree Problem
+\cite{fowler2017}. The formulation consists of an objective term that represents the cost of the
+selected edges and penalty terms that enforce the requirements of a rooted tree.
+We introduce the variables and penalty terms separately to explain how each contributes to the
+formulation.
+
+\subsection{Edge Selection Variables}
+\label{subsec:edge-selection}
+
+Recall that we choose a terminal $r\in T$ as the root and direct the selected edges away from it.
+Since the direction of an edge is not known before finding the tree, we introduce binary variables
+to represent both possible directions.
+For every edge $\{u,v\}\in E$ with $u,v\neq r$, we introduce two binary variables:
+\begin{equation}
+\begin{aligned}
+    e_{uv}=1 &\iff u\rightarrow v
+    \text{ is selected},\\
+    e_{vu}=1 &\iff v\rightarrow u
+    \text{ is selected}.
+\end{aligned}
+\label{eq:edge-selection}
+\end{equation}
+For edges incident to the root, we introduce only the variable $e_{rv}$, since no selected edge may
+point towards the root.
+
+Let $\mathcal{A}$ denote the set of all directed edges for which selection variables are defined:
+\begin{equation}
+    \mathcal{A}
+    =
+    \{(u,v),(v,u):
+    \{u,v\}\in E,\ u,v\neq r\}
+    \cup
+    \{(r,v):\{r,v\}\in E\}.
+    \label{eq:allowed-arcs}
+\end{equation}
+
+Using these variables, the total cost of the selected edges can be expressed as
+\begin{equation}
+    H_{\mathrm{cost}}(e)
+    =
+    \sum_{(u,v)\in\mathcal{A}} c_{uv}e_{uv}.
+    \label{eq:steiner-cost}
+\end{equation}
+Here, $c_{uv}=c_{vu}$ because the original graph is undirected.
+This objective assigns a cost to each selected directed edge, but it does not determine whether the
+selected edges form a valid Steiner tree. We therefore need additional penalty terms to enforce the
+tree requirements.
+
+\subsection{Ordering Variables}
+\label{subsec:ordering-variables}
+
+The main idea behind Fowler's formulation is to prevent cycles by introducing an ordering of the
+vertices. If every selected edge points from an earlier vertex to a later one in this ordering, the
+selected edges cannot form a directed cycle.
+To see why, consider a directed path $a\rightarrow b\rightarrow c$. If its edges follow the
+ordering, then $a$ must come before $b$, and $b$ must come before $c$. Consequently, $c$ cannot
+point back to $a$, since doing so would contradict the ordering. The same argument applies to
+directed cycles of any length.
+We therefore need a way to represent an ordering of the vertices using binary variables.
+
+First, fix an arbitrary labeling order $<$ on the nonroot vertices. This order is used only to index
+the variables and does not determine the ordering we want to find.
+For every pair of nonroot vertices $u<v$, Fowler introduces a binary variable $x_{uv}$, defined as
+\begin{equation}
+    x_{uv} =
+    \begin{cases}
+        1, & \text{if } u \text{ comes before } v,\\
+        0, & \text{if } v \text{ comes before } u.
+    \end{cases}
+    \label{eq:ordering-variable}
+\end{equation}
+Thus, each variable specifies the relative order of two vertices. Together, these variables describe
+an orientation of the complete graph on the nonroot vertices.
+
+However, assigning a direction to every pair does not necessarily produce a consistent ordering. For
+example, the variables could indicate that $a$ comes before $b$, $b$ comes before $c$, and $c$ comes
+before $a$.
+We therefore need to enforce two requirements: the selected edges must agree with the ordering
+variables, and the ordering variables themselves must describe a consistent ordering.
+In the following subsections, we construct penalty terms for these requirements.
+
+
+\subsection{Penalty 1: Enforcing Agreement with the Ordering}
+\label{subsec:edge-ordering-penalty}
+
+We first construct a penalty that ensures every selected edge follows the ordering defined by the
+variables $x_{uv}$.
+
+Consider an edge $\{u,v\}\in E$ with $u<v$, where neither vertex is the root. Recall that $x_{uv}=1$
+means that $u$ comes before $v$, while $x_{uv}=0$ means the opposite.
+If we select the directed edge $u\rightarrow v$, we must therefore have $x_{uv}=1$. Similarly,
+selecting $v\rightarrow u$ requires $x_{uv}=0$.
+These requirements can be expressed by the penalty
+\begin{equation}
+    e_{uv}(1-x_{uv}) + e_{vu}x_{uv}.
+    \label{eq:single-edge-order-penalty}
+\end{equation}
+
+To understand this expression, consider its two terms separately. The first term is positive only
+when $u\rightarrow v$ is selected but $x_{uv}=0$, meaning that the edge points against the ordering.
+The second term penalizes the opposite case, where $v\rightarrow u$ is selected but $x_{uv}=1$.
+When neither direction is selected, both terms are zero regardless of the ordering. Thus, the
+penalty restricts the ordering only when an edge is selected.
+
+Summing over all edges between nonroot vertices, we obtain
+\begin{equation}
+    F_{\mathrm{edge}}(e,x)
+    =
+    \sum_{\substack{\{u,v\}\in E,\;u<v\\
+                    u,v\neq r}}
+    \left[
+        e_{uv}(1-x_{uv})+e_{vu}x_{uv}
+    \right].
+    \label{eq:edge-order-penalty}
+\end{equation}
+The penalty is zero if and only if every selected edge between nonroot vertices agrees with its
+corresponding ordering variable.
+Notice that this also prevents selecting both directions of the same edge. If $e_{uv}=e_{vu}=1$, the
+contribution is always one, regardless of $x_{uv}$.
+
+Edges incident to the root do not require an ordering penalty, since we have already excluded
+variables corresponding to edges directed towards the root.
+However, this penalty alone does not guarantee acyclicity. It ensures that selected edges agree with
+their ordering variables, but the ordering variables themselves may still contain cycles. We address
+this with the next penalty term.
+
+
+\subsection{Penalty 2: Enforcing a Consistent Ordering}
+\label{subsec:ordering-consistency}
+
+The ordering variables specify which vertex comes first for every pair of nonroot vertices. However,
+these pairwise comparisons do not necessarily describe a consistent ordering.
+Consider three vertices $u<v<w$. Their ordering variables could specify
+\begin{equation}
+    u \text{ comes before } v,\qquad
+    v \text{ comes before } w,\qquad
+    w \text{ comes before } u.
+\end{equation}
+These comparisons form a directed cycle, so they cannot all belong to a consistent ordering.
+
+For three vertices, there are eight possible assignments to their three ordering variables. Six
+correspond to consistent orderings, while the remaining two form directed triangles. We can
+distinguish these cases using the quadratic penalty
+\begin{equation}
+    \tau_{uvw}(x)
+    =
+    x_{uw}
+    +x_{uv}x_{vw}
+    -x_{uv}x_{uw}
+    -x_{uw}x_{vw}.
+    \label{eq:triangle-penalty}
+\end{equation}
+This expression is zero for each of the six consistent orderings and one for each of the two
+directed triangles. Thus, it penalizes exactly the cyclic orientations of the three vertices.
+
+
+Fowler applies this penalty to every triple of nonroot vertices:
+\begin{equation}
+    F_{\mathrm{tri}}(x)
+    =
+    \sum_{\substack{u<v<w\\u,v,w\neq r}}
+    \tau_{uvw}(x).
+    \label{eq:complete-triangle-penalty}
+\end{equation}
+
+
+The reason why checking only directed triangles is sufficient follows from a property of complete
+graphs, which we state in the following lemma.
+
+\begin{lemma}
+    Every cyclic orientation of a complete graph contains a directed triangle.
+    \label{lem:complete-acyclicity}
+\end{lemma}
+
+We postpone the proof of this lemma to Section~\ref{sec:chordal-order}, where we prove the same property
+for chordal graphs. Since every complete graph is chordal,
+Lemma~\ref{lem:complete-acyclicity} follows directly from that result.
+
+To see how the lemma applies here, recall that the ordering variables assign a direction to every
+pair of nonroot vertices, forming an orientation of a complete graph. By
+Lemma~\ref{lem:complete-acyclicity}, if this orientation contains a directed cycle, it must also
+contain a directed triangle. Therefore, requiring $F_{\mathrm{tri}}(x)=0$ is sufficient to eliminate
+all directed cycles and ensure that the ordering variables describe a consistent ordering.
+Together with the edge-ordering penalty introduced in Section~\ref{subsec:edge-ordering-penalty},
+this guarantees that the selected edges cannot contain directed cycles.
+
+
+\subsection{Penalties 3 and 4: Enforcing the Parent Requirements}
+\label{subsec:parent-penalties}
+
+So far, we have constructed penalties that prevent the selected edges from forming directed cycles.
+However, acyclicity alone does not guarantee that the selected edges form a Steiner tree. We must
+also ensure that every terminal is included and that the selected vertices have the correct number
+of parents.
+For each nonroot vertex $v$, let
+\begin{equation}
+    q_v = \sum_{(u,v)\in\mathcal{A}} e_{uv},
+    \qquad
+    s_v = \sum_{(v,w)\in\mathcal{A}} e_{vw}.
+    \label{eq:parent-child-counts}
+\end{equation}
+denote the numbers of selected incoming and outgoing edges, respectively. In other words, $q_v$
+counts the parents of $v$, while $s_v$ counts its children.
+
+\subsubsection{Terminal vertices}
+
+Every terminal other than the root must belong to the selected tree and must have exactly one
+parent. This requirement can be expressed using the penalty
+\begin{equation}
+    F_{\mathrm{term}}(e)
+    =
+    \sum_{v\in T\setminus\{r\}} (1-q_v)^2.
+    \label{eq:terminal-penalty}
+\end{equation}
+The penalty is zero precisely when every nonroot terminal has one selected incoming edge. Notice
+that it does not restrict the number of outgoing edges, so a terminal may also serve as an internal
+vertex of the tree.
+
+
+
+\subsubsection{Nonterminal vertices}
+
+Unlike terminals, nonterminals are not required to belong to the solution. A nonterminal may either
+be unused, in which case it has no selected incoming or outgoing edges, or be used, in which case it
+must have exactly one parent and may have any number of children.
+Fowler enforces these requirements using
+\begin{equation}
+    F_{\mathrm{nonterm}}(e)
+    =
+    \sum_{v\in V\setminus T}
+    \left[
+        n\binom{q_v}{2}+(1-q_v)s_v
+    \right],
+    \label{eq:fowler-nonterminal-penalty}
+\end{equation}
+where $n=|V|$ and $\binom{q_v}{2}=q_v(q_v-1)/2$.
+
+To understand this penalty, consider the possible values of $q_v$ for an individual nonterminal.
+If $q_v=0$, its contribution to the penalty reduces to $s_v$. It is therefore zero only when the vertex has no children,
+meaning that it is unused.
+
+If $q_v=1$, both terms vanish regardless of $s_v$. The vertex has exactly one parent and may have
+any number of children, as required.
+
+Finally, if $q_v\geq 2$, the vertex has multiple parents and must be penalized. In this case, we can
+rewrite its contribution as
+\begin{equation}
+    n\binom{q_v}{2}+(1-q_v)s_v
+    =
+    (q_v-1)
+    \left(\frac{nq_v}{2}-s_v\right).
+    \label{eq:fowler-nonterminal-positive}
+\end{equation}
+Since $s_v\leq n-1$, both factors are positive whenever $q_v\geq 2$. Thus, the penalty is strictly
+positive whenever a nonterminal has more than one parent.
+Consequently, $F_{\mathrm{nonterm}}(e)=0$ if and only if every nonterminal is unused or has exactly one
+parent.
+
+The coefficient $n$ before the $\binom{q_v}{2}$ term ensures that the penalty remains positive even
+when a vertex has many selected outgoing edges. Later, we will show that this coefficient can be
+replaced by a smaller value determined by the local degree of the vertex, without changing the valid
+assignments.
+
+
+\subsection{The Complete-Order QUBO}
+\label{subsec:complete-hamiltonian}
+
+We have now introduced all the terms needed to construct Fowler's QUBO formulation. Combining the
+edge costs with the penalties gives
+\begin{equation}
+\begin{aligned}
+    H_{\mathrm{CO}}(e,x)
+    = H_{\mathrm{cost}}(e)
+    + P\Big[
+        &F_{\mathrm{edge}}(e,x)
+        + F_{\mathrm{tri}}(x)\\
+        &+ F_{\mathrm{term}}(e)
+        + F_{\mathrm{nonterm}}(e)
+    \Big].
+\end{aligned}
+\label{eq:fowler-hamiltonian}
+\end{equation}
+where $P>0$ is the penalty weight. We refer to this formulation as the
+\emph{Complete-Order QUBO (CO-QUBO)}.
+
+
+Each penalty term is nonnegative and vanishes precisely when its corresponding requirement is satisfied. 
+Together, the ordering penalties prevent directed cycles, while the parent penalties ensure that every 
+nonroot terminal has exactly one parent and every nonterminal is either unused or has exactly one parent. 
+These conditions are sufficient to ensure that the selected edges form a rooted tree containing all terminals. 
+Conversely, every feasible Steiner tree admits an ordering of its vertices for which all penalty terms vanish. 
+We establish this correspondence formally for the proposed chordal-order formulation in Section~\ref{sec:exactness}, 
+which also covers the complete-order formulation as a special case. For a sufficiently large penalty weight 
+$P$, minimizing Eq.~\eqref{eq:fowler-hamiltonian} therefore yields an optimal Steiner tree.
+
+
+
+
+
+\subsection{Size of the Complete-Order Formulation}
+\label{subsec:complete-order-size}
+
+Although Fowler's formulation is exact, its ordering variables introduce a significant overhead.
+Recall that an ordering variable $x_{uv}$ is introduced for every pair of nonroot vertices. Since
+there are $n-1$ nonroot vertices, the number of ordering variables is
+\begin{equation}
+    N_{\mathrm{order}}
+    = \binom{n-1}{2}
+    = \mathcal{O}(n^2).
+    \label{eq:complete-order-variable-count}
+\end{equation}
+
+Furthermore, the triangle penalty is applied to every triple of nonroot vertices. The number of such
+penalties is
+\begin{equation}
+    N_{\mathrm{tri}}
+    = \binom{n-1}{3}
+    = \mathcal{O}(n^3).
+    \label{eq:complete-order-triangle-count}
+\end{equation}
+Each triangle penalty contributes quadratic interactions between ordering variables. Thus, the
+number of quadratic contributions from these penalties grows as $\mathcal{O}(n^3)$.
+
+Importantly, these counts depend only on the number of vertices, not on the number of edges in the
+original graph. Even if the original graph is sparse, Fowler's formulation introduces ordering
+variables for every pair of nonroot vertices and checks every triple.
+
+This raises a natural question: is it really necessary to represent a complete ordering of all
+nonroot vertices to prevent cycles among the selected edges?
+In the next section, we show that it is not.
+
+
+\section{The Chordal-Order Formulation}
+\label{sec:chordal-order}
+
+In the previous section, we saw that Fowler's formulation prevents directed cycles by introducing an
+ordering variable for every pair of nonroot vertices. This corresponds to orienting a complete graph
+and requiring its orientation to contain no directed triangles.
+However, the selected edges of the Steiner tree are restricted to the edges of the original graph.
+The ordering variables serve only to ensure that these selected edges cannot form directed cycles.
+This suggests that we may not need to represent the ordering of every pair of vertices.
+In this section, we show how to replace the complete ordering graph with a suitable chordal graph while
+preserving the acyclicity guarantee, potentially using far fewer ordering variables and triangle penalties.
+
+\subsection{Chordal Graphs}
+\label{subsec:chordal-graphs}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figure2deneme1.pdf}
+    
+    \caption{Examples of chordal completions of three graphs.
+    \textbf{(a)--(c)} Original edges are shown as solid lines, while the added fill edges are shown as 
+    dashed lines. In each case, the addition of fill edges makes the graph chordal.}
+
+    \label{fig:chordal-completions}
+\end{figure}
+
+A \emph{chord} of a cycle is an edge connecting two nonconsecutive vertices of that cycle. An
+undirected graph is called \emph{chordal} if every cycle of length at least four has a chord.
+
+
+A graph that is not chordal can be made chordal by adding suitable edges. A \emph{chordal completion}
+of a graph is a chordal supergraph obtained by adding edges to the original graph. The added edges are
+called \emph{fill edges}. Figure~\ref{fig:chordal-completions} illustrates three examples of chordal
+completions, with fill edges shown as dashed lines.
+
+The importance of chordal graphs for our problem comes from the following observation: although a
+chordal graph need not be complete, its cycles have enough additional edges to ensure that every
+cyclic orientation contains a directed triangle.
+This is precisely the property that Fowler's formulation uses to enforce acyclicity. Therefore, a
+complete ordering graph is not necessary; a chordal ordering graph is sufficient.
+We formalize this observation in the next subsection.
+
+
+\subsection{Acyclicity in Chordal Graphs}
+\label{subsec:chordal-acyclicity}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.3\linewidth]{figure3deneme1.pdf}
+    
+    \caption{Illustration of the proof of Lemma~\ref{lem:chordal-acyclicity}.
+    A directed cycle $v_1\rightarrow v_2\rightarrow\cdots\rightarrow v_k\rightarrow v_1$
+    with a chord between two nonconsecutive vertices $v_i$ and $v_j$.
+    The two possible orientations of the chord are shown in orange and blue.
+    In either case, the chord closes the path of the corresponding color
+    into a shorter directed cycle.}
+\label{fig:chordal-acyclicity}
+\end{figure}
+
+The following lemma establishes the property that allows us to replace the complete ordering graph
+with a chordal graph.
+
+\begin{lemma}
+    Every cyclic orientation of a chordal graph contains a directed triangle.
+    \label{lem:chordal-acyclicity}
+\end{lemma}
+
+\begin{proof}
+    Let $H$ be a chordal graph, and suppose an orientation of $H$ contains a directed cycle. Choose
+    a directed cycle of minimum length, and denote its vertices by $v_1,v_2,\ldots,v_k$, in the
+    order in which they are visited.
+
+    Suppose $k\geq 4$. Since $H$ is chordal, this cycle has a chord connecting two nonconsecutive
+    vertices $v_i$ and $v_j$, as illustrated in Fig.~\ref{fig:chordal-acyclicity}.
+    The directed cycle contains a directed path from $v_i$ to $v_j$ and another directed path from
+    $v_j$ to $v_i$.
+    Regardless of how the chord is oriented, it closes one of these paths into a directed cycle
+    shorter than the original cycle. This contradicts our choice of a shortest directed cycle.
+    Therefore, $k=3$, and the orientation contains a directed triangle.
+\end{proof}
+
+Since every complete graph is chordal, Lemma~\ref{lem:chordal-acyclicity} also proves
+Lemma~\ref{lem:complete-acyclicity}, which we used in Fowler's formulation.
+More importantly, the lemma shows that completeness is not required to enforce acyclicity through
+triangle penalties. For any chordal graph, an orientation contains no directed cycles if and only if
+it contains no directed triangles.
+
+This gives us a way to reduce the number of ordering variables. Instead of assigning an ordering
+variable to every pair of nonroot vertices, we can assign them only to the edges of a chordal graph
+that contains all original edges between nonroot vertices.
+If we then penalize directed triangles in this chordal graph, the resulting orientation must be
+acyclic. Since every selected edge is required to agree with this orientation, the selected edges
+cannot form directed cycles either.
+In the following subsection, we explain how to construct such a chordal graph from the original
+Steiner Tree instance.
+
+
+\subsection{Constructing the Chordal Completion}
+\label{subsec:chordal-completion}
+
+We now explain how to construct the chordal graph that will replace the complete ordering graph in
+Fowler's formulation.
+Recall that no selected edge may enter the root. Therefore, the root cannot belong to a directed
+cycle, and we only need to enforce acyclicity among the nonroot vertices.
+Let $G_0$ be the subgraph obtained by removing the root from the original graph:
+\begin{equation}
+    G_0 = G[V\setminus\{r\}].
+    \label{eq:nonroot-graph}
+\end{equation}
+
+Our goal is to construct a chordal graph $H=(V\setminus\{r\},F)$ such that $E(G_0)\subseteq F.$
+In other words, $H$ contains every edge of $G_0$ and possibly some additional fill edges.
+
+
+One way to construct a chordal completion is through
+\emph{vertex elimination} \cite{rose1976}. The procedure
+is given in Algorithm~\ref{alg:vertex-elimination}.
+
+
+\begin{algorithm}[htbp]
+\caption{Chordal Completion by Vertex Elimination}
+\label{alg:vertex-elimination}
+\begin{algorithmic}[1]
+\Require Undirected graph $G_0=(V_0,E_0)$
+\Ensure Chordal completion $H$
+\State $H \gets G_0$
+\State $R \gets V_0$
+\While{$R\neq\emptyset$}
+    \State Choose any vertex $v\in R$
+    \State $N\gets \{u\in R:\{u,v\}\in E(H)\}$
+    \ForAll{$\{u,w\}\subseteq N$}
+        \State $E(H)\gets E(H)\cup\{\{u,w\}\}$
+    \EndFor
+    \State $R\gets R\setminus\{v\}$
+\EndWhile
+\State \Return $H$
+\end{algorithmic}
+\end{algorithm}
+
+
+
+At each elimination step, the algorithm connects all remaining neighbors of the chosen vertex before 
+removing it from the set $R$. The vertex itself is retained in $H$, which contains all original edges
+together with the added fill edges. This procedure guarantees that $H$ is chordal \cite{rose1976}.
+
+
+The resulting completion depends on the order in
+which vertices are eliminated. Different elimination
+orders may introduce different numbers of fill edges,
+and thus produce ordering graphs of different sizes.
+In this work, we use a minimum-fill heuristic:
+at each step, we choose a vertex whose remaining
+neighbors require the fewest additional edges
+to become fully connected. Ties are resolved by choosing the vertex with the fewest remaining neighbors, 
+then by a fixed vertex ordering.
+
+This heuristic aims to produce a small chordal
+completion, although it does not necessarily find
+the smallest possible one. Importantly, the
+exactness of our formulation does not depend on
+the elimination order: any chordal completion
+of $G_0$ is sufficient.
+
+
+
+\subsection{Ordering Variables and Penalties}
+\label{subsec:chordal-ordering-penalties}
+
+We can now modify Fowler's formulation by replacing its complete ordering graph with the chordal
+completion $H$.
+Recall that Fowler introduces an ordering variable for every pair of nonroot vertices. In our
+formulation, we introduce an ordering variable only for pairs connected by an edge in $H$.
+Using the same arbitrary vertex labeling order $<$ as before, we introduce one binary variable
+$x_{uv}$ for each $\{u,v\}\in F$ with $u<v$. As in Fowler's formulation,
+\begin{equation}
+    x_{uv} =
+    \begin{cases}
+        1, & \text{if } u \text{ comes before } v,\\
+        0, & \text{if } v \text{ comes before } u.
+    \end{cases}
+\end{equation}
+Thus, the number of ordering variables is $|F|$, rather than $\binom{n-1}{2}$.
+
+The edge selection variables remain unchanged. In particular, the fill edges of $H$ are used only to
+represent ordering relations. They cannot be selected as part of the Steiner tree and do not
+contribute to its cost.
+We also keep the edge-ordering penalty $F_{\mathrm{edge}}(e,x)$ from
+Eq.~\eqref{eq:edge-order-penalty}. This is possible because every original edge between nonroot
+vertices belongs to $H$, so its corresponding ordering variable is available.
+
+The main change concerns the triangle penalty. Instead of checking every triple of nonroot vertices,
+we check only triples that form triangles in $H$.
+For each such triangle, we use the same penalty $\tau_{uvw}(x)$ introduced in
+Eq.~\eqref{eq:triangle-penalty}. The total triangle penalty becomes
+\begin{equation}
+    F_{\mathrm{tri}}^{H}(x)
+    =
+    \sum_{\substack{u<v<w\\
+    \{u,v\},\{u,w\},\{v,w\}\in F}}
+    \tau_{uvw}(x).
+    \label{eq:chordal-triangle-penalty}
+\end{equation}
+
+By Lemma~\ref{lem:chordal-acyclicity}, an orientation of $H$ contains a directed cycle only if it
+contains a directed triangle. Consequently, $F_{\mathrm{tri}}^{H}(x)=0$ ensures that the orientation
+of $H$ is acyclic.
+Since every selected edge between nonroot vertices must agree with this orientation, the selected
+edges cannot contain a directed cycle either. Cycles containing the root are already excluded
+because no selected edge may enter it.
+We can therefore replace Fowler's complete triangle penalty with $F_{\mathrm{tri}}^{H}(x)$ without
+losing the acyclicity guarantee.
+
+Keeping Fowler's original parent penalties, we obtain the following QUBO:
+
+\begin{equation}
+\begin{aligned}
+    H_{\mathrm{CH}}(e,x)
+    = H_{\mathrm{cost}}(e)
+    + P\Big[
+        &F_{\mathrm{edge}}(e,x)
+        + F_{\mathrm{tri}}^{H}(x)\\
+        &+ F_{\mathrm{term}}(e)
+        + F_{\mathrm{nonterm}}(e)
+    \Big].
+\end{aligned}
+\label{eq:chordal-fowler-hamiltonian}
+\end{equation}
+
+We refer to this formulation as the \emph{Chordal-Order QUBO} (CH-QUBO).
+Compared with Fowler's original formulation, the only change is the graph on which ordering
+variables and triangle penalties are defined. All edge selection variables, edge costs, and parent
+penalties remain unchanged.
+If $H$ is complete, the formulation reduces to Fowler's original model. When $H$ is smaller, we
+obtain a QUBO with fewer ordering variables and triangle penalties.
+
+
+
+\subsection{A Local Nonterminal Coefficient}
+\label{subsec:local-nonterminal}
+
+So far, we have reduced the number of ordering variables and triangle penalties without modifying
+the parent requirements. We now consider a separate modification to Fowler's nonterminal penalty.
+Recall from Eq.~\eqref{eq:fowler-nonterminal-penalty} that Fowler uses
+\begin{equation}
+    F_{\mathrm{nonterm}}(e)
+    =
+    \sum_{v\in V\setminus T}
+    \left[
+        n\binom{q_v}{2}+(1-q_v)s_v
+    \right].
+\end{equation}
+
+The coefficient $n=|V|$ ensures that the penalty remains positive when $q_v\geq 2$, even though the
+second term becomes negative.
+However, this coefficient is based on the total number of vertices in the graph, while the penalty
+concerns only the incoming and outgoing edges of a single vertex.
+We can therefore obtain a smaller coefficient by considering the local degree of that vertex.
+
+For each nonterminal $v$, let
+\begin{equation}
+    d_v^+
+    =
+    |\{w:(v,w)\in\mathcal{A}\}|
+    \label{eq:outgoing-degree}
+\end{equation}
+denote the number of allowed outgoing edges from $v$. Since $s_v$ counts the selected outgoing
+edges, we have
+\begin{equation}
+    0\leq s_v\leq d_v^+.
+\end{equation}
+
+We propose replacing the coefficient $n$ with
+\begin{equation}
+    \alpha_v=d_v^++1.
+    \label{eq:local-coefficient}
+\end{equation}
+The resulting nonterminal penalty is
+\begin{equation}
+    F_{\mathrm{nonterm}}^{\mathrm{L}}(e)
+    =
+    \sum_{v\in V\setminus T}
+    \left[
+        \alpha_v\binom{q_v}{2}
+        +(1-q_v)s_v
+    \right].
+    \label{eq:local-nonterminal-penalty}
+\end{equation}
+
+We now show that this penalty has exactly the same zero-penalty conditions as Fowler's original
+penalty.
+When $q_v=0$, the contribution of vertex $v$ reduces to $s_v$, which is zero only when the vertex is unused.
+When $q_v=1$, both terms vanish, allowing the vertex to have any number of children.
+
+Finally, when $q_v\geq 2$, we can rewrite the contribution of vertex $v$ as
+\begin{equation}
+    \alpha_v\binom{q_v}{2}+(1-q_v)s_v
+    =
+    (q_v-1)
+    \left(
+        \frac{\alpha_v q_v}{2}-s_v
+    \right).
+    \label{eq:local-penalty-positive}
+\end{equation}
+Since $q_v\geq 2$, we have
+\begin{equation}
+    \frac{\alpha_v q_v}{2}-s_v
+    \geq \alpha_v-d_v^+
+    =1.
+\end{equation}
+Both factors in Eq.~\eqref{eq:local-penalty-positive} are therefore positive, so
+the contribution of vertex $v$ is positive whenever $q_v\geq 2$.
+Thus, the local penalty is zero if and only if every nonterminal is unused or has exactly one parent,
+just as in Fowler's original formulation.
+
+Replacing the nonterminal penalty in Eq.~\eqref{eq:chordal-fowler-hamiltonian} with this local
+penalty gives
+\begin{equation}
+\begin{aligned}
+    H_{\mathrm{CHL}}(e,x)
+    = H_{\mathrm{cost}}(e)
+    + P\Big[
+        &F_{\mathrm{edge}}(e,x)
+        + F_{\mathrm{tri}}^{H}(x)\\
+        &+ F_{\mathrm{term}}(e)
+        + F_{\mathrm{nonterm}}^{\mathrm{L}}(e)
+    \Big].
+\end{aligned}
+\label{eq:chordal-local-hamiltonian}
+\end{equation}
+We refer to this as the \emph{Chordal-Order QUBO with Local Penalties} (CHL-QUBO).
+Unlike the chordal-order modification, the local coefficient does not change the number of variables
+or the locations of quadratic interactions. It only changes their coefficients. Furthermore, the two 
+modifications are independent: the local nonterminal penalty can also be used with Fowler's complete 
+ordering graph. We refer to this combination as the \emph{Complete-Order QUBO with Local Penalties} 
+(COL-QUBO).
+
+
+
+\section{Proof of Exactness}
+\label{sec:exactness}
+
+We have shown that the chordal-order construction prevents directed cycles and that the local
+nonterminal penalty preserves Fowler's parent requirements.
+We now combine these results to prove that the proposed formulations represent exactly the feasible
+Steiner trees. We then establish a sufficient penalty weight for obtaining an optimal Steiner tree
+by minimizing the QUBO.
+
+
+\subsection{Exactness of the Formulation}
+\label{subsec:exactness-proof}
+
+The following theorem establishes that replacing the complete ordering graph with a chordal
+completion does not introduce invalid solutions or exclude any feasible Steiner tree.
+
+\begin{theorem}
+\label{thm:chordal-exactness}
+An assignment of the edge selection variables
+represents a valid rooted Steiner tree if and
+only if there exists an assignment of the
+ordering variables for which all penalty
+terms vanish.
+\end{theorem}
+
+\begin{proof}
+    We first show that every zero-penalty assignment represents a feasible Steiner tree.
+    Suppose the total penalty is zero.
+    Since $F_{\mathrm{tri}}^{H}(x)=0$, the orientation of $H$ contains no directed triangles. By
+    Lemma~\ref{lem:chordal-acyclicity}, this orientation is acyclic.
+    Furthermore, $F_{\mathrm{edge}}(e,x)=0$ requires every selected edge between nonroot vertices to
+    agree with the orientation of $H$. Therefore, these selected edges cannot contain a directed
+    cycle. A cycle containing the root is also impossible because no selected edge enters the root.
+    Thus, the selected edges are acyclic.
+
+    Next, $F_{\mathrm{term}}(e)=0$ ensures that every nonroot terminal has exactly one parent.
+    Similarly, $F_{\mathrm{nonterm}}^{\mathrm{L}}(e)=0$ ensures that every nonterminal is either unused or has
+    exactly one parent.
+
+    We now show that every vertex incident to a selected edge is connected to the root. Consider any such
+    vertex $v\neq r$. The parent requirements ensure that $v$ has exactly one incoming selected edge.
+    We can therefore repeatedly follow the incoming edge towards the parent of the current vertex. Since 
+    the graph is finite and the selected edges are acyclic, this process must eventually reach a vertex 
+    with no parent.
+    This vertex cannot be a nonroot terminal, since every such terminal has exactly one parent. It
+    also cannot be a nonterminal, since any nonterminal reached by following a parent edge has at
+    least one selected child and must therefore have a parent itself.
+    Consequently, the process must terminate at the root.
+    Every selected vertex is therefore connected to the root. Since the selected edges are acyclic
+    and every nonroot selected vertex has exactly one parent, they form a rooted tree. The terminal
+    penalties ensure that this tree contains every terminal.
+
+    We now prove the converse.
+    Consider any feasible Steiner tree and direct all its edges away from the chosen root $r$.
+    Every nonroot vertex in the tree has exactly one parent. All other nonterminals are unused.
+    Therefore, both the terminal and nonterminal penalties are zero.
+
+    Since the selected edges form a tree, their orientation is acyclic. We can therefore choose a
+    consistent ordering of all nonroot vertices in which every selected edge points from an earlier
+    vertex to a later one.
+    Orient every edge of $H$, including the fill edges, according to this ordering.
+    Every selected edge then agrees with its ordering variable, so $F_{\mathrm{edge}}(e,x)=0$.
+    Furthermore, the orientation of $H$ is acyclic, so $F_{\mathrm{tri}}^{H}(x)=0$.
+    Hence, every penalty term vanishes. Therefore, every feasible Steiner tree admits an assignment
+    of the ordering variables for which the total penalty is zero.
+\end{proof}
+
+Theorem~\ref{thm:chordal-exactness} shows that the chordal construction changes only how acyclicity
+is represented, not which Steiner trees are allowed.
+In particular, the result holds for any chordal completion of $G_0$. The elimination order may change 
+the size and coefficients of the QUBO while preserving its exactness.
+
+
+
+\subsection{A Sufficient Penalty Weight}
+\label{subsec:penalty-weight}
+
+Theorem~\ref{thm:chordal-exactness} establishes the correspondence between feasible Steiner trees
+and zero-penalty assignments. However, the QUBO objective also contains the edge costs.
+We must therefore choose the penalty weight $P$ large enough to ensure that minimizing the QUBO does
+not favor an invalid assignment with a low edge cost.
+
+Suppose we know any feasible Steiner tree with total cost $U$. Since all edge costs are nonnegative,
+the cost term satisfies
+\begin{equation}
+    H_{\mathrm{cost}}(e)\geq 0.
+\end{equation}
+Furthermore, every penalty term in our formulations is a nonnegative integer. Therefore, an
+assignment that violates at least one constraint has a total penalty of at least one.
+Its QUBO objective value is consequently at least $P$.
+
+On the other hand, the known feasible Steiner tree has a zero-penalty extension with objective value
+$U$.
+Thus, choosing
+\begin{equation}
+    P>U
+    \label{eq:sufficient-penalty-weight}
+\end{equation}
+guarantees that every assignment with a positive penalty has a greater objective value than this
+known feasible solution. Consequently, every global minimum of the QUBO must have zero penalty. Among zero-penalty
+assignments, the objective reduces to the total edge cost.
+Therefore, minimizing either $H_{\mathrm{CH}}$ or $H_{\mathrm{CHL}}$ with a penalty weight satisfying
+Eq.~\eqref{eq:sufficient-penalty-weight} is equivalent to solving the original Steiner Tree Problem.
+Notice that $U$ does not need to be the optimal Steiner tree cost. The cost of any known feasible
+Steiner tree is sufficient to establish this bound.
+
+
+\section{Model Size}
+\label{sec:model-size}
+
+We have shown that the CH-QUBO preserves the exactness of Fowler's original formulation while introducing 
+ordering variables only on the edges of a chordal completion. The size of the resulting QUBO therefore 
+depends on how many edges and triangles the completion contains. In this section, we establish bounds on 
+these quantities and compare them with the complete-order formulation.
+
+\subsection{Elimination Width}
+\label{subsec:elimination-width}
+
+Recall the vertex elimination procedure introduced in Algorithm~\ref{alg:vertex-elimination}. At each 
+step, we choose a vertex, connect all its remaining neighbors, and remove it from the set of remaining
+vertices. The number of remaining neighbors of a vertex at the time of its elimination is called its
+\emph{elimination degree}. The \emph{width} of an elimination order is the maximum elimination degree
+encountered during the procedure. We denote this width by $w$. This quantity is useful because it 
+provides an upper bound on the number of edges and triangles in the resulting chordal completion.
+
+Let $n_0=n-1$ denote the number of nonroot vertices, and consider the order in which these vertices are 
+eliminated. When a vertex is eliminated, it has at most $w$ remaining neighbors. Moreover, all these 
+neighbors are connected to one another by the elimination procedure. Every edge of the final completion
+connects two vertices, one of which was eliminated before the other. We can therefore count each 
+edge exactly once by assigning it to its earlier eliminated endpoint. Since each vertex has at most 
+$w$ neighbors remaining at its elimination, the number of edges in the completion satisfies
+
+\begin{equation}
+    |F|\leq n_0w.
+    \label{eq:chordal-edge-bound}
+\end{equation}
+
+We can use a similar argument to count triangles. Consider any triangle in the completion and let 
+$v$ be its earliest eliminated vertex. The other two vertices must both be among the remaining neighbors 
+of $v$ at the time of its elimination. Since there are at most $w$ such neighbors, there are at most 
+$\binom{w}{2}$ possible triangles whose earliest eliminated vertex is $v$. Let $\tau(H)$ denote the 
+number of triangles in $H$. Summing over all vertices gives
+
+\begin{equation}
+    \tau(H)\leq n_0\binom{w}{2}.
+    \label{eq:chordal-triangle-bound}
+\end{equation}
+
+Consequently, the numbers of ordering variables and triangle penalties satisfy
+
+\begin{equation}
+    |F|=\mathcal{O}(nw),
+    \qquad
+    \tau(H)=\mathcal{O}(nw^2).
+    \label{eq:chordal-size-bounds}
+\end{equation}
+
+These bounds explain when chordal ordering can be advantageous. If the elimination width is small, 
+the number of ordering variables and triangle penalties can be much smaller than in the complete-order 
+formulation. In particular, for bounded $w$, both quantities grow linearly with the number of vertices. 
+However, the elimination width may be as large as $n-2$. In that case, the chordal completion can be 
+complete, and the bounds reduce to the same asymptotic complexity as Fowler's formulation. Thus, 
+chordal ordering does not guarantee an asymptotic improvement for every graph. It is also important 
+to distinguish elimination width from the number of edges in the original graph. A sparse graph does 
+not necessarily have a small elimination width, since the elimination procedure may introduce many 
+fill edges. The size reduction therefore depends on the structure of the graph and the elimination 
+order used to construct its completion.
+
+\subsection{Complexity Comparison}
+\label{subsec:complexity-comparison}
+
+We now compare the number of variables and quadratic interactions required by the complete-order and 
+chordal-order formulations. First, both formulations use the same edge selection variables. Recall that 
+every edge between nonroot vertices has two directed selection variables, while every edge incident to the 
+root has only one. Thus, the number of edge selection variables is
+
+\begin{equation}
+    N_{\mathrm{edge}}=2|E|-\deg_G(r),
+    \label{eq:edge-variable-count}
+\end{equation}
+
+where $\deg_G(r)$ denotes the degree of the root in the original graph. The difference between the formulations 
+lies in their ordering variables. CO-QUBO introduces one ordering variable for every pair of nonroot vertices, 
+while CH-QUBO introduces one only for each edge of the chordal completion. Their total numbers of binary 
+variables are therefore
+
+\begin{equation}
+\begin{aligned}
+    N_{\mathrm{CO}}
+    &=N_{\mathrm{edge}}+\binom{n-1}{2},\\
+    N_{\mathrm{CH}}
+    &=N_{\mathrm{edge}}+|F|.
+\end{aligned}
+\label{eq:variable-count-comparison}
+\end{equation}
+
+Since $H$ is a graph on $n-1$ vertices, we always have $|F|\leq\binom{n-1}{2}$. Therefore, CH-QUBO never
+requires more binary variables than CO-QUBO.
+
+The triangle penalties also differ. CO-QUBO checks every triple of nonroot vertices, whereas CH-QUBO 
+checks only triples that form triangles in $H$. Consequently, the numbers of triangle penalties are
+
+\begin{equation}
+\begin{aligned}
+    N_{\mathrm{tri}}^{\mathrm{CO}}
+    &=\binom{n-1}{3},\\
+    N_{\mathrm{tri}}^{\mathrm{CH}}
+    &=\tau(H).
+\end{aligned}
+\label{eq:triangle-count-comparison}
+\end{equation}
+
+Each triangle penalty contains three quadratic products of ordering variables. Thus, the complete-order 
+formulation introduces $3\binom{n-1}{3}$ quadratic contributions through its triangle penalties, while the 
+chordal-order formulation introduces $3\tau(H)$. Table~\ref{tab:model-size-comparison} summarizes the comparison.
+
+\begin{table}[t]
+\centering
+\caption{Size comparison between complete-order and chordal-order QUBO formulations.}
+\label{tab:model-size-comparison}
+\begin{tabular}{lcc}
+\hline
+ & CO-QUBO & CH-QUBO \\
+\hline
+Edge selection variables
+    & $N_{\mathrm{edge}}$ & $N_{\mathrm{edge}}$ \\
+Ordering variables
+    & $\binom{n-1}{2}$ & $|F|$ \\
+Total variables
+    & $N_{\mathrm{CO}}$ & $N_{\mathrm{CH}}$ \\
+Triangle penalties
+    & $\binom{n-1}{3}$ & $\tau(H)$ \\
+Triangle quadratic contributions
+    & $3\binom{n-1}{3}$ & $3\tau(H)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The edge-ordering and parent penalties are otherwise unchanged, so the reduction in variables and 
+quadratic contributions comes from replacing the complete ordering graph with its chordal counterpart. 
+Finally, recall that the local nonterminal coefficient introduced in Section~\ref{subsec:local-nonterminal} 
+changes only the penalty coefficients, not the variables or the locations of quadratic interactions. 
+Therefore, COL-QUBO has the same model size as CO-QUBO, while CHL-QUBO has the same model size as 
+CH-QUBO.
+
+The theoretical bounds suggest that chordal ordering is particularly useful when the original graph 
+admits a chordal completion with small elimination width. 
+
+
+\section{Experimental Setup}
+\label{sec:experimental-setup}
+
+\subsection{Formulations and Instances}
+
+We evaluate four formulations to distinguish the effect of chordal ordering from that of the local nonterminal 
+coefficient. The complete-order formulations CO and COL use the ordering graph of Fowler's model, while CH 
+and CHL use the chordal completion defined in Section~\ref{sec:chordal-order}. CO and CH retain the global 
+nonterminal coefficient $n$; COL and CHL replace it with the local coefficient $d_v^++1$. For a given instance, 
+the four formulations use the same root and penalty weight $P=U+1$, where $U$ is the cost of a feasible tree 
+obtained by computing a minimum spanning tree and removing nonterminal leaves until none remain. This construction 
+provides the upper bound required by Section~\ref{subsec:penalty-weight}. Table~\ref{tab:formulations} summarizes 
+the four combinations of ordering structure and nonterminal penalty coefficient.
+
+
+\begin{table}[htbp]
+\centering
+\caption{The four QUBO formulations considered in the experiments.}
+\label{tab:formulations}
+\begin{tabular}{lcc}
+\toprule
+ & Global coefficient $n$ & Local coefficient $d_v^+ + 1$ \\
+\midrule
+Complete ordering & CO & COL \\
+Chordal ordering   & CH & CHL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+We generated 100 synthetic instances for the model-size comparison, with five instances for each combination of 
+five graph families and four vertex counts $n\in\{12,20,32,64\}$. The families are two-row grids, random 2-trees, 
+connected random 3-regular graphs, connected Erd\H{o}s--R\'enyi graphs with edge probability $0.6$, and complete 
+graphs. Edge costs were drawn uniformly from $\{1,\ldots,10\}$, and $\operatorname{round}(0.3n)$ terminals were 
+sampled uniformly from the vertices. We selected the terminal with the smallest vertex index as the root. For each 
+size, the grids and complete graphs share a fixed edge set within their respective families but have independently 
+sampled costs and terminal sets. We also included the six 50-vertex instances \texttt{b01}--\texttt{b06} from SteinLib 
+set B \cite{koch2001,steinlibB}, for a total of 106 instances.
+
+\subsection{Solvers and Computational Budgets}
+
+For the solver experiments, we selected 30 synthetic instances: five instances from each of the grid, 3-regular, 
+and Erd\H{o}s--R\'enyi families at $n=20$ and $n=32$. Together with the six SteinLib instances, this gives 36 test 
+instances. The selected families cover graphs with small elimination width, sparse graphs that may require 
+substantial fill, and dense graphs whose completions are closer to complete. We computed the optimal costs of 
+the synthetic instances using the exact dynamic-programming method of Dreyfus and Wagner \cite{dreyfus1971}; for 
+SteinLib, we used the published optimal costs and selected the first listed terminal as the root. We tested all 
+four formulations on both OpenJij simulated annealing and Toshiba SQBM+ simulated bifurcation, allowing us to 
+examine whether their relative performance is similar across two different classical search methods \cite{goto2021,toshibasqbm}.
+
+OpenJij 0.12.2 \cite{openjij2026} was run on one CPU thread of an Apple M1. We considered a fixed-work budget 
+of 100 reads, each consisting of 1,000 sweeps, and a fixed-time budget in which reads with the same number of
+sweeps were performed within two seconds. The timing covered sampling only; QUBO construction, sampler-input
+preparation, and solution validation were excluded. We used consistent variable ordering across formulations, 
+corresponding random-seed sequences, and a geometric inverse-temperature schedule whose endpoints were determined
+using Neal 0.6.0. Each formulation was run three times per instance under each budget. For Toshiba SQBM+ V2, 
+we submitted the QUBOs through Fixstars Amplify SDK 1.7.3 \cite{toshibasqbm}, requesting solver time limits of 
+one or five seconds. Each formulation was submitted three times per instance at each limit, with ten candidate 
+solutions returned per job. Six instances were tested first, followed by the remaining 30; jobs were shuffled 
+within each stage. Toshiba's limits measure its solver time, while the two-second OpenJij limit measures local 
+sampling time, so the two are not directly comparable as elapsed runtimes.
+
+\subsection{Evaluation Metrics}
+
+To measure model size, we counted the binary variables and distinct nonzero quadratic couplings after 
+constructing each QUBO. To evaluate a solver output, we checked the selected edges directly against the 
+original Steiner tree constraints: they had to form a tree rooted at the chosen terminal and contain every 
+terminal. We retained the lowest-cost feasible solution returned in each run or job. For a solution of cost 
+$C$ and known optimal cost $C^\star$, the percentage optimality gap is $g=100(C-C^\star)/C^\star$. We classify 
+a run as optimal when $g=0$ and as within $10\%$ of optimal when $g\leq10$. If no feasible tree was 
+returned, we record a feasibility failure rather than assigning a gap. All success counts use the total 
+number of runs or jobs as their denominator, including failures. The success categories in Tables~\ref{tab:openjij-outcomes} 
+and~\ref{tab:toshiba-outcomes} are cumulative; the gap ranges in Figures~\ref{fig:openjij-quality} 
+and~\ref{fig:toshiba-quality} are disjoint.
+
+\section{Results}
+\label{sec:experimental-results}
+
+\subsection{Model Size}
+
+The reduction in QUBO size depends strongly on the elimination width of the chordal completion 
+(Figure~\ref{fig:experimental-size}). For the two-row grids and 2-trees, the completion is small relative to 
+the complete ordering graph, and chordal ordering removes most of the quadratic couplings. The 3-regular graphs 
+also show substantial reductions despite requiring more fill edges. The reductions are smaller for the dense 
+Erd\H{o}s--R\'enyi instances, where the completed graph contains a larger fraction of the possible ordering edges, 
+and vanish on complete graphs. These observations agree with the bounds in Section~\ref{sec:model-size}: chordal 
+ordering is most useful when the graph admits an elimination order of small width, rather than merely when the 
+original graph has relatively few edges.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{figures/size_vs_width.pdf}
+    \caption{Reduction from CO to CH in binary variables and distinct nonzero quadratic
+    couplings. Each point is one of the 100 synthetic or six SteinLib instances. The width
+    \(w\) of the computed elimination order is divided by the maximum possible width
+    \(n-2\). Some points overlap. COL to CHL gives the same reductions.}
+    \label{fig:experimental-size}
+\end{figure}
+
+\subsection{OpenJij}
+
+With the same 100 reads and 1,000 sweeps per read, CH required less sampling time than CO, with a median CO-to-CH 
+time ratio of 2.48 across the synthetic instances. The difference was most pronounced for the grids and 3-regular 
+graphs and smaller for the dense graphs. Under the two-second sampling budget, CH found an optimal tree in 42 of 
+the 90 synthetic runs, compared with 21 for CO, and returned a feasible tree in all 90 runs, compared with 71 for 
+CO (Table~\ref{tab:openjij-outcomes}). The results vary by graph family, as shown in Figure~\ref{fig:openjij-quality}. 
+In particular, on the 32-vertex grids, CO failed to return a feasible tree in every run, whereas CH returned one in 
+every run. All four formulations found feasible trees on the 32-vertex dense graphs, but their solutions generally 
+remained far from optimal. On the six SteinLib instances, both chordal formulations returned feasible trees in all 
+18 runs at either budget, although optimal solutions were rare. Thus, the OpenJij results support both a reduction 
+in sampling cost at fixed work and improved solution quality under a fixed sampling-time budget, with the strongest 
+changes on instances where the chordal completion is comparatively small.
+
+\begin{table}[htbp]
+    \centering
+    \caption{OpenJij runs that found a feasible tree, a tree within \(10\%\) of the optimum,
+    or an optimal tree. The fixed-read budget was 100 reads at 1,000 sweeps per read.}
+    \label{tab:openjij-outcomes}
+    \small
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Synthetic (out of 90)} & \multicolumn{3}{c}{SteinLib B (out of 18)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Budget & Model & Feasible & Within 10\% & Optimal & Feasible & Within 10\% & Optimal \\
+\midrule
+Fixed reads & CO & 68 & 21 & 13 & 15 & 3 & 0 \\
+ & COL & 68 & 17 & 12 & 17 & 1 & 0 \\
+ & CH & 90 & 44 & 25 & 18 & 7 & 0 \\
+ & CHL & 90 & 46 & 31 & 18 & 8 & 0 \\
+\addlinespace
+2 s & CO & 71 & 28 & 21 & 14 & 1 & 0 \\
+ & COL & 71 & 24 & 18 & 15 & 2 & 0 \\
+ & CH & 90 & 62 & 42 & 18 & 9 & 1 \\
+ & CHL & 90 & 61 & 36 & 18 & 9 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{figures/openjij_equal_time.pdf}
+    \caption{OpenJij results at two seconds by graph family and size. Each bar represents
+    15 runs, with three repeats on each of five instances. The colors show the gap \(g\)
+    of the best feasible tree. Hatched segments show runs with no feasible tree. Dense ER
+    denotes the Erd\H{o}s--R\'enyi graphs with edge probability \(0.6\).}
+    \label{fig:openjij-quality}
+\end{figure}
+
+\subsection{Toshiba SQBM+}
+
+The Toshiba results also favor chordal ordering on the tested instances (Table~\ref{tab:toshiba-outcomes}). CH 
+and CHL returned a feasible tree in all 90 synthetic jobs and all 18 SteinLib jobs at both time limits, while
+CO and COL had feasibility failures, particularly on the grids and SteinLib at one second. At five seconds, 
+CH found an optimal tree in 56 of 90 synthetic jobs compared with 37 for CO, and CHL increased the count to 69.
+On SteinLib, all four formulations returned a feasible tree in every five-second job, but CH and CHL each found 
+a solution within $10\%$ of optimal in 12 of 18 jobs, compared with three for CO and four for COL.
+Figure~\ref{fig:toshiba-quality} shows that these differences are not uniform across graph families. The 
+larger grids show substantial feasibility differences, while the 3-regular instances more often differ in 
+solution quality than in feasibility. The dense graphs show smaller differences, and none of the four formulations
+found an optimum on the 32-vertex dense instances at either tested limit. As with OpenJij, the improvements are
+most apparent on families where chordal ordering substantially reduces the ordering graph.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Toshiba jobs that found a feasible tree, a tree within \(10\%\) of the optimum,
+    or an optimal tree.}
+    \label{tab:toshiba-outcomes}
+    \small
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Synthetic (out of 90)} & \multicolumn{3}{c}{SteinLib B (out of 18)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Budget & Model & Feasible & Within 10\% & Optimal & Feasible & Within 10\% & Optimal \\
+\midrule
+1 s & CO & 72 & 34 & 25 & 7 & 0 & 0 \\
+ & COL & 73 & 37 & 23 & 9 & 0 & 0 \\
+ & CH & 90 & 62 & 42 & 18 & 8 & 1 \\
+ & CHL & 90 & 69 & 51 & 18 & 11 & 0 \\
+\addlinespace
+5 s & CO & 79 & 63 & 37 & 18 & 3 & 0 \\
+ & COL & 81 & 62 & 36 & 18 & 4 & 0 \\
+ & CH & 90 & 82 & 56 & 18 & 12 & 2 \\
+ & CHL & 90 & 80 & 69 & 18 & 12 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.99\linewidth]{figures/toshiba_outcomes.pdf}
+    \caption{Toshiba results at one and five seconds. Each synthetic bar represents 30 jobs
+    across both sizes of one graph family. Each SteinLib bar represents 18 jobs.
+    Colors show the gap \(g\) of the best feasible tree. Hatched segments show jobs
+    with no feasible tree.}
+    \label{fig:toshiba-quality}
+\end{figure}
+
+\subsection{Local Nonterminal Coefficient}
+
+Replacing the global coefficient with the local coefficient preserves the feasible set but does not produce a 
+consistent empirical improvement. With OpenJij's fixed-read budget, CHL found 31 optima among the synthetic runs,
+compared with 25 for CH, but at two seconds CH found 42, compared with 36 for CHL. With Toshiba, CHL found more 
+synthetic optima than CH at both limits (51 versus 42 at one second and 69 versus 56 at five seconds), although 
+CH returned slightly more solutions within $10\%$ of optimal at five seconds (82 versus 80). The results therefore 
+support the local coefficient as a valid alternative but do not establish that it is generally preferable to the 
+original coefficient. In contrast, the benefit of chordal ordering is more consistent across both coefficient choices.
+
+
+\subsection{Comparison with Other Formulations}
+\label{subsec:other-formulations}
+
+We also evaluated the multicommodity-flow QUBO formulation of Chitty et al.~\cite{chitty2026} using OpenJij on the 
+same 36 instances and under the same two-second sampling budget, with three runs per instance. The published 
+formulation produced a Steiner tree directly in only 1 of 108 runs, compared with 108 of 108 for both CH and 
+CHL. Furthermore, across all 106 benchmark instances, Chitty's formulation required a median of 9.30 times as
+many binary variables and 9.43 times as many quadratic couplings as CH. Given these results, we focus the main
+solver comparisons on the complete-order and chordal-order formulations.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+The theoretical reduction in ordering variables and triangle penalties is reflected in the experimental results:
+chordal ordering produces smaller QUBOs and, on many of the tested instances, more feasible and higher-quality 
+solutions within the available sampling or solver budget. This relationship is especially clear on grids and
+3-regular graphs, whereas dense graphs leave less room to reduce the ordering structure and show smaller performance
+differences. The experiments with two different solvers suggest that the benefit is not specific to a single search 
+algorithm. Nevertheless, QUBO size alone does not determine optimization difficulty, and these results do not isolate 
+the effects of variable count, coupling count, coefficient values, or search dynamics. The local coefficient provides 
+a useful example: it changes the coefficients without changing the QUBO interaction structure, yet its effects vary 
+across solvers and budgets. Our results should also be interpreted within the limits of the experimental design. The 
+tests involve a relatively small collection of synthetic graphs and six SteinLib instances, with three repeated runs 
+or jobs per instance and formulation. Moreover, the OpenJij timings exclude QUBO construction and sampler preparation, 
+and the Toshiba time limits refer to a different timing measure. We therefore do not treat the two solvers' time budgets 
+as directly comparable or infer an end-to-end runtime advantage from the reported sampling times. A broader study, 
+including larger benchmark instances, preprocessing costs, and instance-level variability, would be needed to establish
+how consistently these improvements carry over to other settings.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduced an exact QUBO formulation for the Steiner Tree Problem that replaces the complete ordering graph with 
+a chordal completion. This preserves the feasible Steiner trees while reducing the ordering variables and triangle 
+penalties to $\mathcal{O}(nw)$ and $\mathcal{O}(nw^2)$, respectively, for an elimination order of width $w$. In 
+experiments with OpenJij simulated annealing and Toshiba SQBM+ simulated bifurcation, the chordal formulations
+generally produced better solutions than the corresponding complete-order formulations on the tested instances,
+particularly when the completion had low elimination width. The degree-dependent nonterminal coefficient also 
+preserves exactness, although its experimental effect was less consistent. These findings support chordal 
+ordering as a way to reduce QUBO overhead without weakening the underlying Steiner tree constraints.
+
+
+
+\section*{Declaration of AI Assistance}
+
+OpenAI's ChatGPT (Astra 6) was used as a research assistant during the development of this work. Starting 
+from an independently developed QUBO formulation, the author engaged in iterative discussions with the model 
+to explore possible improvements. The use of chordal completion to reduce the ordering overhead emerged from 
+these discussions. ChatGPT was also used to assist with mathematical reasoning, manuscript preparation, and 
+language editing. The author independently evaluated the proposed formulation, verified its mathematical 
+properties, and conducted the computational experiments. Full responsibility for the results and conclusions 
+rests with the author.
+
+
+
+\bibliographystyle{IEEEtran}
+\small\bibliography{references}
+
+\end{document}

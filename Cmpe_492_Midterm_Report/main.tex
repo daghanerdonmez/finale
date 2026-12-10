@@ -1,0 +1,304 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\setlength{\emergencystretch}{2em}
+
+\title{CMPE 492 \\ Midterm Report \\[0.6em]
+Chordal-Ordering QUBO Formulation for the Steiner Tree Problem}
+\author{Dağhan Erdönmez \\[1em] Advisor: \\ Hüseyin Birkan Yılmaz}
+\date{\normalsize Project repository:\\[0.3em]
+\small\url{https://github.com/daghanerdonmez/finale}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\setcounter{tocdepth}{1}
+\begingroup
+\footnotesize
+\tableofcontents
+\endgroup
+
+\chapter{INTRODUCTION}
+\pagenumbering{arabic}
+
+This project develops an exact Quadratic Unconstrained Binary Optimization (QUBO) formulation for the Steiner Tree Problem (STP). A chordal completion enforces acyclicity with fewer ordering variables and triangle penalties. This report summarizes the formulation, implementation, and results at the CMPE 492 midterm stage.
+
+\section{Broad Impact}
+
+The Steiner Tree Problem models connecting required locations at minimum cost, with applications in communication networks, routing, and infrastructure design. Compact QUBO formulations support its representation for quantum annealers and classical binary optimization solvers.
+
+The project reduces modeling overhead while preserving feasibility requirements. Graphs admitting a completion with small elimination width offer the greatest benefit. The experiments use classical solvers and do not establish quantum computational advantage.
+
+\section{Ethical Considerations}
+
+The study uses synthetic graphs and public benchmarks, without human subjects or personal data. Research responsibilities include proper attribution, reproducibility, and reporting failures and computational budgets transparently. OpenAI's ChatGPT assisted with mathematical discussions, manuscript preparation, and language editing; the author remains responsible for verification and interpretation.
+
+\chapter{PROJECT DEFINITION AND PLANNING}
+
+\section{Project Definition}
+
+Given a weighted undirected graph and a terminal set, the objective is to find a minimum-cost tree containing all terminals. The project develops a QUBO representation in which zero-penalty assignments correspond exactly to feasible rooted Steiner trees.
+
+The proposed chordal-order model builds on Fowler's complete-order formulation~\cite{fowler2017}. Instead of comparing every pair of nonroot vertices, it introduces ordering variables only on a chordal completion of the graph after removing the root. Directed-triangle penalties on this completion prevent cycles. A separate modification replaces the graph-wide nonterminal coefficient with a degree-dependent coefficient. Four model variants isolate the effects of these two choices.
+
+\section{Project Planning}
+
+\subsection{Project Time and Resource Estimation}
+
+At the midterm stage, the formulation, correctness argument, size analysis, Python implementation, and initial comparative experiments have been completed. The evaluation covers synthetic graphs and six SteinLib instances using OpenJij simulated annealing and Toshiba SQBM+ simulated bifurcation.
+
+The remaining work for the semester is to broaden the benchmark coverage, examine variation between instances, and include model-construction and preprocessing costs in the runtime analysis. The final stage will consolidate the implementation, experimental records, and final report. Required resources are a development computer, Python optimization libraries, public benchmark data, and continued solver access. The core mathematical contribution does not depend on access to quantum hardware.
+
+\subsection{Success Criteria}
+
+The project is evaluated against the following criteria:
+\begin{itemize}
+    \item An exact, quadratic binary formulation that represents all feasible Steiner trees and excludes invalid structures at zero penalty.
+    \item A justified reduction in ordering variables and triangle penalties, with clearly stated dependence on elimination width.
+    \item Comparable experiments using common instances, roots, penalty weights, and computational budgets.
+    \item Direct validation of decoded trees and reporting of model size, feasibility, and solution quality against known optima.
+\end{itemize}
+
+\subsection{Risk Analysis}
+
+A chordal completion may approach a complete graph, limiting the size reduction. The minimum-fill heuristic also need not find the best elimination order. These risks affect efficiency, while any valid chordal completion preserves exactness.
+
+Smaller QUBOs do not automatically produce better solutions: coefficients, solver settings, and stochastic variation also matter. The current benchmarks and three repetitions per setting provide an initial evaluation, with broader testing still needed. Sampling time and remote solver time measure different quantities, so they are analyzed separately.
+
+\chapter{RELATED WORK}
+
+QUBO expresses combinatorial problems as quadratic objectives over binary variables, usually incorporating constraints through penalties. Glover et al.~\cite{glover2019} describe this modeling approach, while Lucas~\cite{lucas2014} presents Ising formulations for many NP problems, including a depth-based Steiner tree construction.
+
+Fowler~\cite{fowler2017} uses directed edge selection and pairwise ordering to enforce a rooted tree. The complete ordering graph requires $\mathcal{O}(n^2)$ ordering variables and $\mathcal{O}(n^3)$ triangle penalties. This exact formulation is the principal reference model in the present study.
+
+Vertex elimination provides a standard way to construct chordal completions~\cite{rose1976}. The present formulation applies this graph structure to Fowler's ordering mechanism: checking directed triangles in a chordal graph is sufficient to exclude directed cycles, allowing the ordering graph to be smaller than a complete graph.
+
+Chitty et al.~\cite{chitty2026} propose a multicommodity-flow QUBO for the STP. Their construction uses separate flow variables for terminal connections, with a variable count that depends explicitly on the number of terminals. The chordal-order approach instead represents rooted trees directly through parent and acyclicity conditions. SteinLib~\cite{koch2001} supplies established benchmark instances, and the exact method of Dreyfus and Wagner~\cite{dreyfus1971} supplies reference optima for the synthetic solver instances.
+
+\chapter{METHODOLOGY}
+
+\section{Methodological Overview}
+
+The study combines mathematical formulation and controlled experiments. First, a terminal is chosen as the root and candidate edges are directed away from it. Parent constraints enforce the local tree structure, while ordering constraints prevent cycles. A chordal completion reduces the ordering overhead. The resulting QUBOs are then compared using their constructed sizes and independently validated solver outputs.
+
+\section{Problem Definition and QUBO}
+
+Let $G=(V,E)$ be a connected, simple undirected graph with nonnegative edge costs $c_{uv}$ and a nonempty terminal set $T\subseteq V$. Write $n=|V|$ and $m=|E|$. The STP asks for a tree containing every terminal that minimizes the sum of its edge costs. Choose a terminal $r\in T$ as the root.
+
+A QUBO minimizes a function of the form
+\begin{equation}
+    H(z)=\sum_i h_i z_i+\sum_{i<j}J_{ij}z_i z_j,
+    \qquad z_i\in\{0,1\}.
+\end{equation}
+The proposed objective combines selected-edge costs with a weighted sum of constraint penalties. Squared linear expressions remain quadratic because $z_i^2=z_i$ for binary variables.
+
+\section{Proposed Chordal-Order Formulation}
+
+\subsection{Variables and Chordal Completion}
+
+For each original edge between nonroot vertices, introduce both directed selection variables $e_{uv}$ and $e_{vu}$. For an edge incident to $r$, introduce only $e_{rv}$. Let $\mathcal{A}$ be this set of allowed arcs. There are $2m-\deg_G(r)$ edge variables.
+
+Construct a chordal completion $K=(V\setminus\{r\},F)$ of $G-r$. A graph is chordal if every cycle of length at least four has a chord. We use vertex elimination: before eliminating a vertex, connect all its remaining neighbors. A minimum-fill heuristic chooses the vertex requiring the fewest added edges, breaking ties by remaining degree and then a fixed vertex order.
+
+For each $\{u,v\}\in F$ with $u<v$, define $x_{uv}=1$ when $u$ precedes $v$, and zero for the reverse order. The labeling $<$ only indexes variables. Fill edges carry ordering variables only; they cannot be selected as solution edges and incur no edge cost.
+
+\subsection{Objective and Penalties}
+
+For each nonroot vertex, define its selected parent and child counts:
+\begin{equation}
+    q_v=\sum_{(u,v)\in\mathcal{A}}e_{uv},
+    \qquad s_v=\sum_{(v,w)\in\mathcal{A}}e_{vw}.
+\end{equation}
+Agreement between selected edges and ordering variables is enforced by
+\begin{equation}
+    F_{\mathrm{edge}}=
+    \sum_{\substack{\{u,v\}\in E,\;u<v\\u,v\neq r}}
+    \bigl[e_{uv}(1-x_{uv})+e_{vu}x_{uv}\bigr].
+\end{equation}
+For a triangle $u<v<w$ in $K$, the expression
+\begin{equation}
+    \tau_{uvw}=x_{uw}+x_{uv}x_{vw}
+    -x_{uv}x_{uw}-x_{uw}x_{vw}
+\end{equation}
+equals one for a directed triangle and zero for each acyclic orientation. Let $F_{\mathrm{tri}}^K$ be its sum over all triangles of $K$.
+
+The terminal and nonterminal penalties are
+\begin{align}
+    F_{\mathrm{term}}&=\sum_{v\in T\setminus\{r\}}(1-q_v)^2,\\
+    F_{\mathrm{nonterm}}&=\sum_{v\in V\setminus T}
+    \left[\alpha_v\binom{q_v}{2}+(1-q_v)s_v\right].
+\end{align}
+The chordal-order model CH uses $\alpha_v=n$. Its local-coefficient variant CHL uses $\alpha_v=d_v^++1$, where $d_v^+$ is the number of allowed outgoing arcs at $v$. This degree excludes an arc towards the root.
+
+For a nonterminal, the penalty is zero when $q_v=s_v=0$, or when $q_v=1$. For $q_v\geq2$, it equals
+\begin{equation}
+    (q_v-1)\left(\frac{\alpha_v q_v}{2}-s_v\right)>0.
+\end{equation}
+In the local variant, positivity follows from $s_v\leq d_v^+$ and $\alpha_v=d_v^++1$. Thus, either coefficient enforces the same allowed parent configurations.
+
+The complete objective is
+\begin{equation}
+\begin{split}
+    H(e,x)={}&\sum_{(u,v)\in\mathcal{A}}c_{uv}e_{uv}\\
+    &+P\left(F_{\mathrm{edge}}+F_{\mathrm{tri}}^K
+    +F_{\mathrm{term}}+F_{\mathrm{nonterm}}\right).
+\end{split}
+\end{equation}
+The complete-order reference variants CO and COL use the complete graph on the nonroot vertices in place of $K$, with global and local coefficients, respectively.
+
+\subsection{Correctness and Penalty Weight}
+
+Every cyclic orientation of a chordal graph contains a directed triangle. To see this, choose a shortest directed cycle. If it has at least four vertices, chordality provides a chord; either orientation of that chord creates a shorter directed cycle, a contradiction. Consequently, zero triangle penalty makes the ordering graph acyclic, and edge agreement makes the selected graph acyclic as well.
+
+At zero penalty, each nonroot terminal has one parent, and each used nonterminal has one parent. Following parents backwards must reach the root, since a finite acyclic selected graph cannot contain another used vertex without a parent. The selected edges therefore form a rooted tree containing all terminals. Conversely, a feasible rooted Steiner tree admits a topological ordering whose restriction to $K$ makes every penalty zero.
+
+All grouped penalties are nonnegative integers. If a known feasible tree has cost $U$, choosing $P>U$ makes every positive-penalty assignment more expensive than that tree, since edge costs are nonnegative. Thus, a global QUBO minimum is an optimal Steiner tree. The experiments use $P=U+1$, with $U$ obtained from a minimum spanning tree after repeatedly pruning nonterminal leaves.
+
+\chapter{REQUIREMENTS SPECIFICATION}
+
+This is a research project whose requirements concern mathematical correctness and experimental reliability.
+
+\begin{itemize}
+    \item \textbf{Formulation:} Use binary variables and quadratic terms only. Zero-penalty assignments must correspond to feasible rooted Steiner trees, and every feasible tree must admit such an assignment.
+    \item \textbf{Graph processing:} Retain every original nonroot edge in the chordal completion and distinguish fill edges from selectable edges.
+    \item \textbf{Comparison:} Support all four variants under shared instance data, roots, and penalty weights. Count distinct nonzero quadratic couplings after coefficient aggregation.
+    \item \textbf{Validation:} Decode selected arcs, verify the rooted tree structure and terminal coverage directly, and compare feasible costs with reference optima.
+    \item \textbf{Reproducibility:} Record instance definitions, solver settings, seeds, budgets, model statistics, and failures. Keep timing definitions explicit.
+\end{itemize}
+
+The software must also maintain consistent variable indexing and solver input conventions. A low QUBO energy alone is insufficient evidence that a returned sample solves the original graph problem.
+
+\chapter{DESIGN}
+
+\section{Information Structure}
+
+Each instance contains a weighted graph, terminals, a root, and a reference optimum when available. Model records contain allowed arcs, the ordering graph, elimination width, variable identifiers, and QUBO coefficients. Experiment records contain solver settings, samples, feasibility, costs, and timing.
+
+\section{Information Flow}
+
+The experimental pipeline proceeds through the following stages:
+\begin{enumerate}
+    \item Generate or load an STP instance and compute a feasible cost bound.
+    \item Construct the complete or chordal ordering graph and assemble the QUBO.
+    \item Record model statistics and submit the model to a solver.
+    \item Decode returned samples and validate their selected edges.
+    \item Aggregate feasibility counts and optimality gaps under each budget.
+\end{enumerate}
+
+\section{System Design}
+
+Separate components handle instances, chordal completion, model construction, solving, and validation. All variants share edge and parent logic; ordering structure and coefficient choice vary independently. Both solvers use the same solution validator.
+
+\chapter{IMPLEMENTATION AND TESTING}
+
+\section{Implementation}
+
+The Python pipeline aggregates QUBO coefficients and runs OpenJij 0.12.2 or Toshiba SQBM+ V2 through Amplify SDK 1.7.3~\cite{openjij2026,toshibasqbm}.
+
+OpenJij uses one Apple M1 thread: 100 reads of 1,000 sweeps, or a two-second sampling budget. Variable ordering and seed sequences are consistent. Toshiba jobs request one or five seconds and ten candidates.
+
+\section{Testing}
+
+Decoded selections must form rooted trees containing all terminals. Reference costs come from Dreyfus--Wagner~\cite{dreyfus1971} for synthetic instances and published SteinLib optima.
+
+For the cheapest feasible cost $C$, the percentage gap is $100(C-C^\star)/C^\star$. Failures receive no gap and remain in success-rate denominators.
+
+\section{Deployment}
+
+The deliverable is a research workflow with local model construction and solver interfaces.
+
+\chapter{RESULTS}
+\label{ch:results}
+
+\section{Overview}
+
+The accompanying manuscript reports size reductions and improved solver outcomes, particularly at small elimination width.
+
+\section{Theoretical Complexity Comparison}
+
+Let $w$ be the maximum remaining degree during elimination, and $t(K)$ the completion's triangle count. Counting at each earliest eliminated vertex gives
+\begin{equation}
+    |F|\leq(n-1)w,\qquad
+    t(K)\leq(n-1)\binom{w}{2}.
+\end{equation}
+Ordering overhead is therefore $\mathcal{O}(nw)$ variables and $\mathcal{O}(nw^2)$ triangle penalties (Table~\ref{tab:complexity}). The full QUBO also contains edge-order and parent penalties.
+
+\begin{table}[htbp]
+\centering
+\caption{Model-size comparison. Let $N_e=2m-\deg_G(r)$.}
+\label{tab:complexity}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcc}
+\toprule
+Quantity & CO / COL & CH / CHL\\
+\midrule
+Edge variables & $N_e$ & $N_e$\\
+Ordering variables & $\binom{n-1}{2}$ & $|F|$\\
+Total variables & $N_e+\binom{n-1}{2}$ & $N_e+|F|$\\
+Triangle penalties & $\binom{n-1}{3}$ & $t(K)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Local coefficients leave model size unchanged. Complete graphs give no reduction; even sparse graphs may require substantial fill.
+
+\section{Empirical Benchmark Setup}
+
+Size tests cover five graph families: two-row grids, random 2-trees, connected random 3-regular graphs, connected Erd\H{o}s--R\'enyi graphs ($p=0.6$), and complete graphs. Five instances per family at each $n\in\{12,20,32,64\}$ give 100 instances, with costs in $\{1,\ldots,10\}$ and approximately $30\%$ terminals.
+
+Solver tests use the 30 grids, 3-regular, and dense random instances at $n=20,32$. Both tests include six 50-vertex SteinLib instances (\texttt{b01}--\texttt{b06}). Three repetitions give 90 synthetic and 18 SteinLib runs per setting, sharing roots and penalty weights.
+
+\section{Benchmark Results}
+
+Reductions are greatest on grids and 2-trees and smaller on dense graphs. The median synthetic CO-to-CH OpenJij sampling-time ratio at fixed work is 2.48. Table~\ref{tab:outcomes} summarizes fixed-time outcomes.
+
+\begin{table}[htbp]
+\centering
+\caption{Synthetic outcomes, out of 90 runs or jobs per row.}
+\label{tab:outcomes}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Solver / budget & Model & Feasible & Gap $\leq10\%$ & Optimal\\
+\midrule
+OpenJij / 2 s & CO  & 71 & 28 & 21\\
+               & COL & 71 & 24 & 18\\
+               & CH  & 90 & 62 & 42\\
+               & CHL & 90 & 61 & 36\\
+\addlinespace
+Toshiba / 5 s & CO  & 79 & 63 & 37\\
+               & COL & 81 & 62 & 36\\
+               & CH  & 90 & 82 & 56\\
+               & CHL & 90 & 80 & 69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On SteinLib, CH and CHL are feasible in every run. At five seconds on Toshiba, each is within $10\%$ of optimal in 12 of 18 jobs, versus three for CO and four for COL.
+
+\section{Discussion}
+
+Chordal gains vary by family. The local coefficient has mixed effects: CHL finds more optima with Toshiba; CH finds more at two seconds with OpenJij.
+
+OpenJij sampling time and Toshiba solver time are not directly comparable or end-to-end measurements. Broader benchmarks, more repetitions, and preprocessing measurements remain necessary.
+
+\chapter{CONCLUSION}
+
+At the CMPE 492 midterm stage, the project has produced an exact chordal-order QUBO formulation, a correctness argument, model-size bounds, and an implemented comparative evaluation. Replacing complete ordering with a chordal completion preserves feasible Steiner trees while reducing ordering overhead to $\mathcal{O}(nw)$ variables and $\mathcal{O}(nw^2)$ triangle penalties for elimination width $w$.
+
+The current OpenJij and Toshiba experiments show improved feasibility and solution quality on many tested instances, particularly where chordal completion substantially reduces the ordering graph. The degree-dependent nonterminal coefficient is also exact, but its practical effect is less consistent. The remaining semester will focus on broader evaluation, instance-level variability, and the total cost of constructing and solving the models.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}
