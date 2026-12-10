@@ -13,6 +13,20 @@ import amplify
 
 def main():
     checks = []
+    large = b.legacy.SteinerTree([str(i) for i in range(64)],
+             [(str(i),str(i+1),10) for i in range(63)], ["0","63"])
+    with b.np.errstate(over="raise"):
+        for name, kind, expected in (("Lucas","arc",40320),("Chitty","x",630),("CO","e",1260)):
+            sample = {}
+            for u,v,_ in large.edges:
+                if name == "Lucas":
+                    sample.update({(kind,a,c,i):b.np.uint8(1) for a,c in ((u,v),(v,u)) for i in range(1,33)})
+                elif name == "Chitty":
+                    sample[(kind,u,v)] = b.np.uint8(1)
+                else:
+                    sample.update({(kind,a,c):b.np.uint8(1) for a,c in ((u,v),(v,u))})
+            assert b.objective(large,name,sample) == expected
+    checks.append(dict(test="objective uint8 overflow regression for all three encodings",passed=True))
     # Exhaustive minima for the newly introduced depth formulation.
     for edges, terminals in [([("r", "s", 2), ("s", "t", 3)], ["r", "t"]),
                              ([("r", "s", 2), ("s", "t", 3), ("r", "t", 7)], ["r", "t"]),

@@ -75,6 +75,18 @@ repeat; long OpenJij batches also report read progress. ETA is based on new run
 completions and becomes more useful after several runs; large Lucas instances
 and Toshiba network/queue latency can change it significantly.
 
+To defer the expensive Lucas runs without changing any budgets or deleting
+results, append `--models CO COL CH CHL Chitty` to the OpenJij command. Lucas
+remains pending and can later be run with `--models Lucas`. Fixed-work Lucas
+runs on large dense graphs can take several minutes each; a transient progress
+bar ETA extrapolated from one such run is not a reliable total estimate.
+
+If upgrading from the initial runner after a uint8 overflow warning, stop the
+local OpenJij process and run `.venv/bin/python repair_objectives.py` in this
+directory before resuming. It recalculates objective/zero-penalty diagnostics
+from saved bits using int64, backs up changed files, and never repeats sampling.
+Feasibility, tree costs, gaps and measured sampling times are unaffected.
+
 Run either command again after Ctrl+C or a failure to resume. Each completed
 run is atomically checkpointed; the current interrupted run is repeated.
 Per-solver locks prevent two copies of the same benchmark running together.

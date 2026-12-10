@@ -253,11 +253,11 @@ def decode(problem, model, sample):
 
 def objective(problem, model, sample):
     if model == "Lucas":
-        return int(sum(cost*sample.get(("arc", a, b, i), 0) for u, v, cost in problem.edges
+        return int(sum(cost*int(sample.get(("arc", a, b, i), 0)) for u, v, cost in problem.edges
                    for a, b in ((u, v), (v, u)) for i in range(1, len(problem.nodes)//2+1)))
     if model == "Chitty":
-        return int(sum(cost*sample.get(("x", u, v), 0) for u, v, cost in problem.edges))
-    return int(sum(cost*sample.get(("e", a, b), 0) for u, v, cost in problem.edges for a, b in ((u, v), (v, u))))
+        return int(sum(cost*int(sample.get(("x", u, v), 0)) for u, v, cost in problem.edges))
+    return int(sum(cost*int(sample.get(("e", a, b), 0)) for u, v, cost in problem.edges for a, b in ((u, v), (v, u))))
 
 
 def prepare_openjij(bqm):
@@ -370,7 +370,7 @@ def prepare():
     print(json.dumps(reports, indent=2))
 
 
-def execute(solver, limit=None, selected_cases=None):
+def execute(solver, limit=None, selected_cases=None, selected_models=None):
     data = cases()
     saved_protocol = read(HERE / "protocol.json")
     current_protocol = json.loads(json.dumps(protocol()))
@@ -395,6 +395,8 @@ def execute(solver, limit=None, selected_cases=None):
         jobs = plan(solver, data)
         if selected_cases:
             jobs = [j for j in jobs if j[0] in selected_cases]
+        if selected_models:
+            jobs = [j for j in jobs if j[1] in selected_models]
         completed = sum(result_path(solver, *j).exists() for j in jobs)
         pending = [j for j in jobs if not result_path(solver, *j).exists()]
         print(f"{solver}: total={len(jobs)}, saved={completed}, missing={len(pending)}; repeats=3", flush=True)
@@ -486,6 +488,7 @@ def main():
     parser.add_argument("stage", choices=("prepare", "status", "openjij", "toshiba"))
     parser.add_argument("--limit", type=int, help="Only this many NEW runs (for a local pilot)")
     parser.add_argument("--cases", nargs="+", help="Optional subset of instance IDs")
+    parser.add_argument("--models", nargs="+", choices=MODELS, help="Run only these models; other runs remain pending")
     args = parser.parse_args()
     if args.stage == "prepare":
         prepare()
@@ -493,7 +496,7 @@ def main():
         data = cases()
         print(json.dumps({s: summarize(s, data) for s in ("openjij", "toshiba")}, indent=2))
     else:
-        execute(args.stage, args.limit, args.cases)
+        execute(args.stage, args.limit, args.cases, args.models)
 
 
 if __name__ == "__main__":
