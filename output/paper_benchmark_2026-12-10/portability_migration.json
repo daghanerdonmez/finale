@@ -1,0 +1,81 @@
+{
+  "reason": "Normalize script path before hashing so symlinked checkout paths work; sampling and model semantics unchanged",
+  "previous_protocol": {
+    "models": [
+      "CO",
+      "COL",
+      "CH",
+      "CHL",
+      "Chitty",
+      "Lucas"
+    ],
+    "repeats": 3,
+    "openjij": {
+      "reads": 100,
+      "sweeps": 1000,
+      "seconds": 2.0,
+      "main_repeats": 3
+    },
+    "toshiba_seconds": [
+      1,
+      5
+    ],
+    "toshiba_maxout": 10,
+    "source_hashes": {
+      "output/paper_benchmark_2026-12-10/benchmark.py": "a17371958c627978fee0d87d91203da422c65fb568a607569b2630ec330fcc0b",
+      "output/paper_benchmark_2026-12-10/lucas.py": "162e1d0e6cbd692ec91f67574381bd5ba0ff40c8f98d80a84f479f635c4ef191",
+      "output/chordal_fresh_2026-11-10/run.py": "38e5b2393200079ef26700b8187e47319e0232ad49dda46c8c6d677ddb8c66a6",
+      "output/chordal_fresh_2026-11-10/toshiba.py": "edaec68927c0949b966becea183c2f214816e91197e557884a2cfba14e9728a8",
+      "output/chordal_fresh_2026-11-10/compare_chitty.py": "cc162204e714a50ebe1e6198af8c639fe57fdf201b9ed378b161074d96888899",
+      "SteinerTreeProblemQUBO/research/steiner_to_bqm_chordal.py": "b7437f7bac552ea8575c2d3161a1e27e00ca31a2a039140fdda15148b4213af5",
+      "SteinerTreeProblemQUBO/research/steiner_to_bqm_chitty.py": "446ca0474fbb37d3c200426421c4c836f05c1e0571b7ce68df81ed89be67e24a"
+    },
+    "packages": {
+      "openjij": "0.12.2",
+      "dimod": "0.12.23",
+      "dwave-neal": "0.6.0",
+      "dwave-samplers": "1.8.0",
+      "numpy": "2.5.4",
+      "amplify": "1.7.3"
+    }
+  },
+  "new_protocol": {
+    "models": [
+      "CO",
+      "COL",
+      "CH",
+      "CHL",
+      "Chitty",
+      "Lucas"
+    ],
+    "repeats": 3,
+    "openjij": {
+      "reads": 100,
+      "sweeps": 1000,
+      "seconds": 2.0,
+      "main_repeats": 3
+    },
+    "toshiba_seconds": [
+      1,
+      5
+    ],
+    "toshiba_maxout": 10,
+    "source_hashes": {
+      "output/paper_benchmark_2026-12-10/benchmark.py": "80b6468a20ee0403c45f74498db9299c89695332e648d0be727160659aff7910",
+      "output/paper_benchmark_2026-12-10/lucas.py": "162e1d0e6cbd692ec91f67574381bd5ba0ff40c8f98d80a84f479f635c4ef191",
+      "output/chordal_fresh_2026-11-10/run.py": "38e5b2393200079ef26700b8187e47319e0232ad49dda46c8c6d677ddb8c66a6",
+      "output/chordal_fresh_2026-11-10/toshiba.py": "edaec68927c0949b966becea183c2f214816e91197e557884a2cfba14e9728a8",
+      "output/chordal_fresh_2026-11-10/compare_chitty.py": "cc162204e714a50ebe1e6198af8c639fe57fdf201b9ed378b161074d96888899",
+      "SteinerTreeProblemQUBO/research/steiner_to_bqm_chordal.py": "b7437f7bac552ea8575c2d3161a1e27e00ca31a2a039140fdda15148b4213af5",
+      "SteinerTreeProblemQUBO/research/steiner_to_bqm_chitty.py": "446ca0474fbb37d3c200426421c4c836f05c1e0571b7ce68df81ed89be67e24a"
+    },
+    "packages": {
+      "openjij": "0.12.2",
+      "dimod": "0.12.23",
+      "dwave-neal": "0.6.0",
+      "dwave-samplers": "1.8.0",
+      "numpy": "2.5.4",
+      "amplify": "1.7.3"
+    }
+  }
+}
